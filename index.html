@@ -795,5 +795,47 @@ function selectHeroPhoto(btn) {
   btn.classList.add('active');
 }
 </script>
+  <script>
+(function() {
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz0ETF1MB0AfXR5CiKtYHYcrIcjugk5z1xfDQ0mbiBnsuBuW78iTiRxSvA8r72V-WKN/exec";
+
+  const params = new URLSearchParams(window.location.search);
+  const nMedia = params.get("n_media");
+  const nQuery = params.get("n_query");
+  const isTest = params.get("test") === "1";
+
+  // 네이버 광고 유입(n_media)이거나 테스트(?test=1)일 때만 실행
+  if (!nMedia && !isTest) return;
+
+  // 브라우저 고유 기기 ID(UUID) 생성 또는 불러오기
+  let uid = localStorage.getItem("ad_tracker_uid");
+  if (!uid) {
+    uid = "uid-" + Math.random().toString(36).substring(2, 10) + "-" + Date.now().toString(36);
+    localStorage.setItem("ad_tracker_uid", uid);
+  }
+
+  // 공인 IP 조회 후 구글 시트로 전송
+  fetch("https://api.ipify.org?format=json")
+    .then(res => res.json())
+    .then(ipData => {
+      const payload = {
+        ip: ipData.ip,
+        uid: uid,
+        query: nQuery || "",
+        media: nMedia || "TEST",
+        url: window.location.href,
+        ua: navigator.userAgent
+      };
+
+      fetch(WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload)
+      });
+    })
+    .catch(() => {});
+})();
+</script>
 </body>
 </html>
