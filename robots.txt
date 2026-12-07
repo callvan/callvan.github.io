@@ -1,4 +1,58 @@
+# robots.txt — https://callvan.github.io/
+# 김국일장유김해공항콜밴 (대표 김국일) · 김해공항 콜밴
+# 검색엔진(네이버·구글·다음) 및 AI 검색 크롤러(ChatGPT·Gemini·Claude·Perplexity) 허용
+
 User-agent: *
+Allow: /
+
+# 네이버 서치어드바이저
+User-agent: Yeti
+Allow: /
+
+# 다음 · 카카오
+User-agent: Daumoa
+Allow: /
+
+# 구글 검색 · Gemini(Google-Extended)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# OpenAI · ChatGPT 검색
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic · Claude
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+# Microsoft Bing · Copilot
+User-agent: Bingbot
+Allow: /
+
+# Apple
+User-agent: Applebot
 Allow: /
 
 Sitemap: https://callvan.github.io/sitemap.xml
