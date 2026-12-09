@@ -284,7 +284,7 @@ h2 em{font-style:normal;color:var(--gold-2)}
 .card.wide{grid-column:span 2}
 
 /* split */
-.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0}
 .split-media{position:relative;min-height:560px;overflow:hidden}
 .split-media img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .split-body{padding:clamp(40px,5vw,78px)}
@@ -311,6 +311,7 @@ h2 em{font-style:normal;color:var(--gold-2)}
 .spec-item b{font-family:var(--serif);font-size:1.32rem;font-weight:400;color:#fff;line-height:1.4}
 .spec-item small{display:block;color:#8D99A6;font-size:.75rem;margin-top:6px}
 .spec-doc{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center;margin-top:56px;border-top:1px solid rgba(255,255,255,.08);padding-top:56px}
+.doc-figure{margin:0}
 .doc-frame{background:#fff;padding:14px;border:1px solid var(--line)}
 .doc-frame img{width:100%;filter:grayscale(1) contrast(1.05)}
 .doc-caption{font-size:.74rem;color:#8D99A6;margin-top:10px;letter-spacing:.04em}
@@ -347,12 +348,12 @@ h2 em{font-style:normal;color:var(--gold-2)}
 .rec h3{font-family:var(--serif);font-size:1.22rem;font-weight:500;color:#16232F;line-height:1.5;margin-bottom:8px}
 .rec .client{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#8B6B2E;margin-bottom:10px}
 .rec p{font-size:.9rem;color:#4E5A66;line-height:1.95}
-.rec-photo{grid-column:2;margin-top:18px;display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center}
+.rec-photo{grid-column:2;margin-top:20px;display:grid;grid-template-columns:minmax(0,640px);gap:10px;align-items:start}
 .rec-photo img{width:100%;height:auto;max-height:460px;object-fit:cover;border:1px solid rgba(20,32,44,.12)}
-.rec-photo span{font-size:.76rem;color:#6B7684;line-height:1.7}
+.rec-photo span{font-size:.76rem;color:#6B7684;line-height:1.7;padding-left:2px}
 
 /* rates */
-.rates{background:var(--paper);color:var(--text);padding-top:0}
+.rates{background:var(--paper);color:var(--text);padding:0 0 104px}
 .rates-inner{border-top:1px solid rgba(20,32,44,.14);padding-top:104px}
 .rates h2{color:#14202C}
 .rates h2 em{color:#8B6B2E}
@@ -502,6 +503,7 @@ footer{background:#050B11;border-top:1px solid var(--line);padding:56px 0 96px}
   footer{padding-bottom:110px}
   .sec{padding:72px 0}
   .rates-inner{padding-top:72px}
+  .rates{padding-bottom:72px}
   .hero-stats div{padding:12px 18px 12px 0;margin-right:18px}
 }
 @media (max-width:620px){
@@ -733,8 +735,10 @@ footer{background:#050B11;border-top:1px solid var(--line);padding:56px 0 96px}
     </div>
 
     <div class="spec-doc">
-      <figure class="doc-frame">
-        <img src="images/staria-longbody-spec-drawing.jpg" alt="스타리아 롱바디 특장 제작 제원 도면 — 전장 5,675mm, 축거 3,275mm, 전폭 1,995mm" loading="lazy" width="1198" height="926">
+      <figure class="doc-figure">
+        <div class="doc-frame">
+          <img src="images/staria-longbody-spec-drawing.jpg" alt="스타리아 롱바디 특장 제작 제원 도면 — 전장 5,675mm, 축거 3,275mm, 전폭 1,995mm" loading="lazy" width="1198" height="926">
+        </div>
         <figcaption class="doc-caption" data-en="Manufacturer specification drawing of the long-body conversion (5,675 mm)">특장 제작 제원 도면 (전장 5,675mm)</figcaption>
       </figure>
       <div>
