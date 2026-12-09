@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>김해공항 콜밴 기업 의전·외국인 바이어 픽업 | 김국일 김해공항 콜밴 스타리아 롱바디</title>
 <meta name="description" content="기업체 임원·VIP 의전, 외국인 바이어 공항 영접, BEXCO·CECO 국제행사 의전. 부산·경남 1호 현대 스타리아 리무진형 7인승 롱바디(+60cm, 전장 5,675mm) — 7명 탑승에도 대형 캐리어 10개 이상. 국토부·지자체 정식 허가 영업용 경남91자 1577, 24시간 예약·영어 응대·법인카드·세금계산서.">
-<meta name="keywords" content="김해공항콜밴, 기업체의전, 외국인바이어픽업, 의전콜밴, 국제행사의전, 벡스코의전, 세코의전, 투르드경남, 배드민턴국제대회, 연예인의전, 김해공항픽업, 부산공항콜밴, 스타리아롱바디, 스타리아콜밴, 창원콜밴, 거제콜밴, 진주콜밴, 울산콜밴, 밀양콜밴, 법인카드콜밴, 세금계산서콜밴">
+<meta name="keywords" content="김해공항콜밴, 기업체의전, 외국인바이어픽업, 의전콜밴, 국제행사의전, 벡스코의전, 세코의전, 투르드경남, 배드민턴국제대회, 연예인의전, 골프콜밴, 골프여행콜밴, 골프백콜밴, 김해공항픽업, 부산공항콜밴, 스타리아롱바디, 스타리아콜밴, 창원콜밴, 거제콜밴, 진주콜밴, 울산콜밴, 밀양콜밴, 법인카드콜밴, 세금계산서콜밴">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="author" content="김국일">
 <link rel="canonical" href="https://callvan.github.io/">
@@ -102,7 +102,7 @@
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "박람회·행사 VIP 의전 (Expo & Event Protocol)", "description": "한국테마관광박람회(Korea Theme Tourism Expo) VIP·관계자 공항 영접 및 행사장·숙소 전담 수송." } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "연예인·아티스트·방송 관계자 VIP 비공개 의전 (Celebrity & Media Private Transfer)", "description": "프라이버시를 지키는 비공개 의전 수송. 공항·행사장·숙소 직통, VIP 리무진 시트와 무드등 실내. 방송인 김미려 님 가족 의전 운행 실적." } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "김해공항 ↔ 부산·창원·거제·진주·울산 정시 픽업·샌딩", "description": "24시간 사전 예약제, 톨게이트비·유류비 포함 정액 요금." } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "골프 투어·대형 수하물·장거리 전용", "description": "골프백·캐리어 10개 이상·장비 적재, 전국 장거리 운행." } }
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "골프여행·라운드 투어 전용 수송 (Golf Tour Transport)", "description": "김해공항 도착 골프 투어, 영남권 라운드, 제주·해외 골프 출입국 픽업·샌딩. 골프백 4~6개와 캐리어를 한 차에 동시 적재." } }
         ]
       },
       "sameAs": ["https://pf.kakao.com/_EgVNn"]
@@ -172,6 +172,7 @@ body{
   letter-spacing:.01em;
   padding-bottom:0;
   overflow-x:hidden;
+  word-break:keep-all;
 }
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
@@ -216,11 +217,11 @@ button{font-family:inherit}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 64px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;filter:saturate(.95) brightness(.98)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;filter:saturate(.95) brightness(.8)}
 .hero::after{
   content:"";position:absolute;inset:0;
   background:
-    linear-gradient(90deg,rgba(7,13,20,.93) 0%,rgba(7,13,20,.72) 40%,rgba(7,13,20,.10) 66%,rgba(7,13,20,.35) 100%),
+    linear-gradient(90deg,rgba(7,13,20,.96) 0%,rgba(7,13,20,.88) 34%,rgba(7,13,20,.42) 62%,rgba(7,13,20,.3) 100%),
     linear-gradient(0deg,rgba(9,17,26,.98) 0%,rgba(9,17,26,.42) 30%,rgba(9,17,26,0) 62%);
 }
 .hero-inner{position:relative;z-index:2;width:min(1180px,100% - 44px);margin:0 auto}
@@ -516,8 +517,16 @@ footer{background:#050B11;border-top:1px solid var(--line);padding:56px 0 96px}
   .hero-stats div:nth-child(2n){border-right:0;padding-left:16px}
   .btn{width:100%}
   .hero-actions{gap:10px}
-  .brand-txt b{font-size:.95rem}
-  .brand-txt span{font-size:.55rem;letter-spacing:.2em}
+  .header-inner{gap:8px}
+  .brand{min-width:0;flex:1 1 auto;gap:8px}
+  .brand img{width:32px;height:32px}
+  .brand-txt{min-width:0;overflow:hidden}
+  .brand-txt b{font-size:.84rem;white-space:normal;line-height:1.2}
+  .brand-txt span{display:none}
+  .lang-switch button{padding:6px 8px;font-size:.66rem}
+  .header-right{gap:6px;flex:0 0 auto}
+  .menu-btn{width:36px;height:34px}
+  h1{font-size:clamp(1.62rem,7.4vw,2.1rem);line-height:1.32}
   .trust-inner{gap:8px 18px}
   .trust-inner span{font-size:.66rem}
   .rec-idx{font-size:1.25rem}
@@ -572,7 +581,7 @@ footer{background:#050B11;border-top:1px solid var(--line);padding:56px 0 96px}
       기업체 임원·외국인 바이어·국제행사 참석자를 김해국제공항에서 호텔과 행사장까지. 부산·경남 1호 스타리아 <strong style="color:#E3CE9C;font-weight:400">7인승 리무진형 특장 롱바디(+60cm, 전장 5,675mm)</strong>로, 7명이 모두 타도 대형 캐리어·골프백·행사 장비가 넉넉히 들어갑니다. 국토부·지자체 정식 허가 영업용 차량이라 안심하고 부르실 수 있습니다.
     </p>
     <div class="hero-stats">
-      <div><b>7<span data-en=" seats">인승</span></b><span data-en="Limousine 7-seater">리무진형 7인승</span></div>
+      <div><b>7<span data-en=" seats">인승</span></b><span data-en="Limousine long-body">리무진형 특장</span></div>
       <div><b>+60<span data-en="">cm</span></b><span data-en="Long-body">롱바디 연장</span></div>
       <div><b>5,675<span data-en="">mm</span></b><span data-en="Overall length">전장</span></div>
       <div><b>10<span data-en="">+</span></b><span data-en="Suitcases with 7 aboard">7인 탑승에도 짐 충분</span></div>
@@ -640,10 +649,10 @@ footer{background:#050B11;border-top:1px solid var(--line);padding:56px 0 96px}
       </article>
       <article class="card">
         <span class="num">04</span>
-        <h3 data-en="Golf, Oversize Luggage &amp; Long Distance">골프 투어·대형 수하물·장거리</h3>
-        <span class="en" data-en="Golf &amp; Long distance">Golf &amp; Luggage</span>
-        <p data-en="Golf bags, strollers, instruments and exhibition equipment. Ten large suitcases in one load — Busan, Changwon, Geoje, Jinju, Ulsan, Daegu, Pohang.">
-          골프백·유모차·악기·전시 장비까지. 대형 캐리어 10개도 한 번에 적재하고 부산·창원·거제·진주·울산·대구·포항 장거리를 운행합니다.
+        <h3 data-en="Golf Tour &amp; Round Transport">골프여행·라운드 투어 전용 수송</h3>
+        <span class="en" data-en="4–6 golf bags + suitcases">Golf Tour</span>
+        <p data-en="Arrival golf tours through Gimhae Airport, Yeongnam courses and outbound golf trips to Jeju or overseas. Four to six covered golf bags and suitcases travel together in one long-body load; strollers, instruments and exhibition equipment fit the same way.">
+          김해공항 도착 골프 투어, 영남권 라운드, 제주·해외 골프 출입국 픽업·샌딩까지. 항공 커버를 씌운 골프백 4~6개와 캐리어를 한 차에 함께 적재합니다(사진은 실제 운행 현장). 유모차·악기·전시 장비도 동일하게 실립니다.
         </p>
       </article>
       <article class="card">
@@ -773,8 +782,8 @@ footer{background:#050B11;border-top:1px solid var(--line);padding:56px 0 96px}
         <figcaption data-en="Gimhae Airport gate pickup">김해국제공항 게이트 픽업</figcaption>
       </figure>
       <figure class="gal-item">
-        <img src="images/vip-trunk-longbody-empty.jpg" alt="호텔 앞에서 열린 스타리아 롱바디 초대형 수하물 트렁크" loading="lazy" width="1600" height="1200">
-        <figcaption data-en="Long-body trunk">롱바디 초대형 트렁크</figcaption>
+        <img src="images/vip-golf-bags-suitcases-trunk.jpg" alt="스타리아 롱바디 트렁크에 골프백 4개와 캐리어 4개, 보스턴백을 한 번에 적재한 김해공항 골프 투어 수송 현장" loading="lazy" width="1147" height="1500" style="object-position:center 45%">
+        <figcaption data-en="4 golf bags + 4 suitcases">골프백 4 + 캐리어 4 동시 적재</figcaption>
       </figure>
     </div>
   </div>
@@ -978,8 +987,8 @@ footer{background:#050B11;border-top:1px solid var(--line);padding:56px 0 96px}
       </details>
       <details class="faq-item">
         <summary data-en="How much luggage, golf bags or event equipment can you carry?">대형 캐리어와 골프백, 행사 장비는 얼마나 실을 수 있나요?</summary>
-        <p data-en="The body is extended 60 cm at the rear over the standard Staria, so with 1–6 passengers on board we can take ten or more large suitcases, or golf bags, strollers and booth equipment together.">
-          기본형보다 뒤쪽을 60cm 연장한 롱바디 특장 차량으로, 승객 1~6인이 탑승한 상태에서 대형 캐리어 10개 이상 또는 골프백·유모차·부스 장비를 함께 적재할 수 있습니다.
+        <p data-en="The body is extended 60 cm at the rear over the standard Staria, so with 1–6 passengers on board we can take ten or more large suitcases, or four to six covered golf bags plus suitcases, strollers and booth equipment together.">
+          기본형보다 뒤쪽을 60cm 연장한 롱바디 특장 차량으로, 승객 1~6인이 탑승한 상태에서 대형 캐리어 10개 이상 또는 골프백 4~6개와 캐리어를 함께 적재할 수 있습니다(유모차·부스 장비 포함).
         </p>
       </details>
       <details class="faq-item">
