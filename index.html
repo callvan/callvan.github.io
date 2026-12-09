@@ -111,7 +111,7 @@
       "@type": "Vehicle",
       "name": "현대 스타리아 7인승 롱바디 특장형 (부산·경남 1호)",
       "vehicleRegistrationPlate": "경남91자 1577",
-      "description": "국토부·지자체 정식 허가 영업용 콜밴(노란 영업용 번호판). 리무진형 7인승 특장 롱바디로 7명 탑승 시에도 대형 캐리어 10개 이상을 적재하며, 법인카드·세금계산서 발행과 보험 보장이 가능하다.",
+      "description": "국토부·지자체 정식 허가 영업용 콜밴(노란 영업용 번호판). 리무진형 7인승 특장 롱바디로 7명 탑승 시에도 대형 캐리어 10개 이상을 적재하며, 천장형 Google TV로 정규방송 120여 개 채널·유튜브·넷플릭스를 이동 중에도 시청할 수 있고, 법인카드·세금계산서 발행과 보험 보장이 가능하다.",
       "bodyType": "리무진형 7인승 특장 롱바디 밴 (기본형 대비 뒤쪽 +60cm 연장)",
       "brand": { "@type": "Brand", "name": "Hyundai" },
       "model": "Staria Long-body Special Edition",
@@ -331,6 +331,7 @@ h2 em{font-style:normal;color:var(--gold-2)}
 .gal-item.tall{grid-row:span 2;aspect-ratio:auto}
 .gal-item.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
 .gal-item.big img{object-position:center 62%}
+.gal-item.wide{grid-column:1/-1;aspect-ratio:21/9}
 
 /* track record */
 .record{background:var(--paper);color:var(--text)}
@@ -496,6 +497,7 @@ footer{background:#050B11;border-top:1px solid var(--line);padding:56px 0 96px}
   .gallery{grid-template-columns:repeat(2,1fr)}
   .gal-item.tall{grid-row:span 1;aspect-ratio:4/3}
   .gal-item.big{grid-column:span 2;grid-row:span 1;aspect-ratio:16/10}
+  .gal-item.wide{aspect-ratio:16/9}
   .sticky-bar{display:flex}
   body{padding-bottom:0}
   footer{padding-bottom:110px}
@@ -735,8 +737,8 @@ footer{background:#050B11;border-top:1px solid var(--line);padding:56px 0 96px}
       <div>
         <div class="sec-label"><span data-en="Cabin">실내</span></div>
         <h2 style="font-size:clamp(1.4rem,2.2vw,1.9rem)"><span data-en="A cabin built for the">긴 이동도 피곤하지 않은</span><br><em data-en="long way home">리무진 세컨드 로우</em></h2>
-        <p class="sec-desc" data-en="VIP second-row reclining seats with power leg rests, yacht-floor decking and ambient lighting. The 60 cm added at the rear goes into third-row legroom and the load bay — the long run home is as comfortable as the pickup.">
-          VIP 2열 리무진 시트와 전동 레그레스트, 요트 바닥재, 무드등. 뒤쪽으로 60cm 늘어난 공간은 3열 레그룸과 적재 공간으로 이어져, 긴 이동도 피곤하지 않습니다.
+        <p class="sec-desc" data-en="VIP second-row reclining seats with power leg rests, yacht-floor decking, ambient lighting and a ceiling-mounted Google TV. The 60 cm added at the rear goes into third-row legroom and the load bay — the long run home is as comfortable as the pickup.">
+          VIP 2열 리무진 시트와 전동 레그레스트, 요트 바닥재, 무드등, 그리고 천장형 Google TV까지. 뒤쪽으로 60cm 늘어난 공간은 3열 레그룸과 적재 공간으로 이어져, 긴 이동도 피곤하지 않습니다.
         </p>
       </div>
       <ul class="feature-list">
@@ -744,6 +746,7 @@ footer{background:#050B11;border-top:1px solid var(--line);padding:56px 0 96px}
           <li data-en="<b>Yacht-floor deck</b> and ambient mood lighting">요트 바닥재와 <b>무드등</b> 실내</li>
           <li data-en="<b>Long-body 3rd row</b> — adults sit comfortably">롱바디 3열, 성인도 편한 레그룸</li>
           <li data-en="<b>Panoramic ceiling lighting</b> and a folding work table">천장 조명과 <b>접이식 테이블</b></li>
+          <li data-en="<b>Ceiling Google TV</b> — 120+ live channels, YouTube &amp; Netflix"><b>천장형 Google TV</b> — 정규방송 120여 개 채널·유튜브·넷플릭스</li>
       </ul>
     </div>
 
@@ -782,6 +785,10 @@ footer{background:#050B11;border-top:1px solid var(--line);padding:56px 0 96px}
       <figure class="gal-item">
         <img src="images/vip-golf-bags-suitcases-trunk.jpg" alt="스타리아 롱바디 트렁크에 골프백 4개와 캐리어 4개, 보스턴백을 한 번에 적재한 김해공항 골프 투어 수송 현장" loading="lazy" width="1147" height="1500" style="object-position:center 45%">
         <figcaption data-en="4 golf bags + 4 suitcases">골프백 4 + 캐리어 4 동시 적재</figcaption>
+      </figure>
+      <figure class="gal-item wide">
+        <img src="images/vip-ceiling-google-tv.jpg" alt="스타리아 롱바디 천장에 장착되어 Google TV 화면이 켜진 모습 — 정규방송 120여 개 채널·유튜브·넷플릭스 시청 가능" loading="lazy" width="1600" height="1200" style="object-position:center 38%">
+        <figcaption data-en="Ceiling Google TV — 120+ live channels, YouTube &amp; Netflix">천장형 Google TV · 정규방송 120여 개 채널·유튜브·넷플릭스</figcaption>
       </figure>
     </div>
   </div>
@@ -1002,8 +1009,8 @@ footer{background:#050B11;border-top:1px solid var(--line);padding:56px 0 96px}
       </details>
       <details class="faq-item">
         <summary data-en="What vehicle do you operate?">운행 차량은 어떤 차인가요?</summary>
-        <p data-en="A new Hyundai Staria limousine 7-seater long-body special edition delivered in November 2026 — extended 60 cm at the rear (5,675 mm overall) with VIP second-row reclining seats, power leg rests, yacht flooring and ambient lighting. All seven can ride and ten large suitcases still fit. It is a registered commercial vehicle with the yellow business plate 경남91자 1577, licensed by the Ministry of Land, Infrastructure and Transport and the local authority, with commercial insurance — not a private car or rental.">
-          2026년 11월 출고한 신형 현대 스타리아 리무진형 7인승 롱바디 특장형(기본형 대비 뒤쪽 60cm 연장, 전장 5,675mm)입니다. VIP 2열 리무진 시트와 전동 레그레스트, 요트 바닥재, 무드등을 갖췄고, 7명이 모두 탑승해도 대형 캐리어 10개 이상이 들어갑니다. 국토부·지자체 정식 허가를 받은 영업용 차량(노란 번호판 경남91자 1577)으로 보험도 보장되며, 자가용·렌트카와 다른 정식 등록 업체입니다.
+        <p data-en="A new Hyundai Staria limousine 7-seater long-body special edition delivered in November 2026 — extended 60 cm at the rear (5,675 mm overall) with VIP second-row reclining seats, power leg rests, yacht flooring, ambient lighting and a ceiling-mounted Google TV (120+ live channels, YouTube and Netflix). All seven can ride and ten large suitcases still fit. It is a registered commercial vehicle with the yellow business plate 경남91자 1577, licensed by the Ministry of Land, Infrastructure and Transport and the local authority, with commercial insurance — not a private car or rental.">
+          2026년 11월 출고한 신형 현대 스타리아 리무진형 7인승 롱바디 특장형(기본형 대비 뒤쪽 60cm 연장, 전장 5,675mm)입니다. VIP 2열 리무진 시트와 전동 레그레스트, 요트 바닥재, 무드등, 천장형 Google TV(정규방송 120여 개 채널·유튜브·넷플릭스 시청 가능)를 갖췄고, 7명이 모두 탑승해도 대형 캐리어 10개 이상이 들어갑니다. 국토부·지자체 정식 허가를 받은 영업용 차량(노란 번호판 경남91자 1577)으로 보험도 보장되며, 자가용·렌트카와 다른 정식 등록 업체입니다.
         </p>
       </details>
       <details class="faq-item">
