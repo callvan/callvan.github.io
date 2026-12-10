@@ -204,23 +204,23 @@ header {
   color: var(--navy);
   padding: 46px 0 46px;
 }
-/* 히어로 배경: 차량 사진을 낮은 불투명도로 은은하게 깔고 흰 베일을 한 겹 덮어 밝은 톤 유지 */
+/* 히어로 배경: 공항 터미널 앞 실사(차량 오른쪽)를 밝게 씻어 낸 이미지를 깔고, 글자 쪽만 흰 베일을 조금 더 덮음 */
 .hero::before {
   content: "";
   position: absolute;
   inset: -3%;
-  background: url("images/hero-bg-soft.jpg") center 55% / cover no-repeat;
-  opacity: 0.2;
-  filter: blur(1.1px) saturate(0.88);
-  -webkit-mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.7) 0%, #000 20%, #000 62%, rgba(0, 0, 0, 0.42) 85%, rgba(0, 0, 0, 0.16) 100%);
-  mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.7) 0%, #000 20%, #000 62%, rgba(0, 0, 0, 0.42) 85%, rgba(0, 0, 0, 0.16) 100%);
+  background: url("images/hero-bg-light.jpg") center 50% / cover no-repeat;
+  opacity: 1;
+  filter: blur(0.7px) saturate(0.95);
+  -webkit-mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.78) 0%, #000 16%, #000 74%, rgba(0, 0, 0, 0.94) 100%);
+  mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.78) 0%, #000 16%, #000 74%, rgba(0, 0, 0, 0.94) 100%);
   z-index: 0;
 }
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.58) 34%, rgba(255, 255, 255, 0.40) 64%, rgba(255, 255, 255, 0.52) 100%);
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.58) 26%, rgba(255, 255, 255, 0.42) 52%, rgba(255, 255, 255, 0.26) 78%, rgba(255, 255, 255, 0.20) 100%);
   z-index: 0;
   pointer-events: none;
 }
@@ -577,11 +577,11 @@ footer strong { color: #fff; }
   .header-call { display: none; }
   .hero { padding: 32px 0 36px; }
   .hero::before {
-    background-position: 32% 50%;
-    opacity: 0.17;
+    background-position: 64% 42%;
+    opacity: 1;
   }
   .hero::after {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.82) 55%, rgba(255, 255, 255, 0.76) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.70) 46%, rgba(255, 255, 255, 0.58) 100%);
   }
   .hero-grid { grid-template-columns: 1fr; gap: 22px; }
   .hero-photo-placeholder { height: 220px; }
