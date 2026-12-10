@@ -752,6 +752,15 @@ footer{background:#050B11;border-top:1px solid var(--line);padding:56px 0 96px}
   .contact-main .tel{font-size:1.75rem}
 }
 </style>
+
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-98Q6HD9JXB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-98Q6HD9JXB');
+  </script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -1509,5 +1518,20 @@ footer{background:#050B11;border-top:1px solid var(--line);padding:56px 0 96px}
     .catch(() => {});
 })();
 </script>
+
+  <!-- 문의 클릭(전화·문자·카카오) 이벤트 -->
+  <script>
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest
+        ? e.target.closest('a[href^="tel:"], a[href^="sms:"], a[href*="open.kakao.com"], a[href*="pf.kakao.com"], a[href*="talk.naver.com"], #sms-quote-btn')
+        : null;
+      if (!el || typeof gtag !== 'function') return;
+      var href = el.getAttribute('href') || '';
+      var method = (el.id === 'sms-quote-btn' || href.indexOf('sms:') === 0) ? 'sms'
+        : (href.indexOf('tel:') === 0 ? 'phone'
+        : (href.indexOf('pf.kakao.com') >= 0 || href.indexOf('open.kakao.com') >= 0 ? 'kakao' : 'naver_talk'));
+      gtag('event', 'contact_click', { method: method, page_location: location.pathname });
+    }, true);
+  </script>
 </body>
 </html>
