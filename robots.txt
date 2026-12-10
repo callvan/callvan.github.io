@@ -47,6 +47,10 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+# Anthropic (legacy / additional)
+User-agent: anthropic-ai
+Allow: /
+
 # Microsoft Bing · Copilot
 User-agent: Bingbot
 Allow: /
