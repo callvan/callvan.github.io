@@ -71,10 +71,10 @@
     color:var(--ink); letter-spacing:-.2px;
     background-color:var(--paper-2); border:2px solid var(--line-strong); border-radius:14px;
     padding:0 56px 0 50px; outline:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a7263' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.4'/%3E%3Cpath d='M15.6 15.6 21 21'/%3E%3C/svg%3E");
-    background-repeat:no-repeat; background-position:14px center; background-size:26px 26px;
     transition:border-color .12s, box-shadow .12s, background-color .12s;
   }
+  .qicon{position:absolute; left:15px; top:50%; transform:translateY(-50%); width:26px; height:26px;
+    fill:none; stroke:#7a7263; stroke-width:2.6; stroke-linecap:round; pointer-events:none}
   #q:focus{border-color:var(--amber); background-color:var(--card); box-shadow:0 0 0 4px rgba(245,163,0,.30)}
   #q::placeholder{color:var(--muted); font-weight:600; font-size:17px; letter-spacing:0}
   #q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
@@ -120,7 +120,7 @@
   .morebtn{width:100%; margin:10px 0 2px; padding:13px; border:1px dashed var(--line); border-radius:11px;
     background:transparent; color:var(--ink-2); font-family:var(--font-body); font-size:14px; font-weight:600; cursor:pointer}
   @media (prefers-color-scheme:dark){
-    #q{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9a59a' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.4'/%3E%3Cpath d='M15.6 15.6 21 21'/%3E%3C/svg%3E")}
+    .qicon{stroke:#a9a59a}
   }
 
   /* ---------- sheet ---------- */
@@ -281,6 +281,7 @@
       <label class="picklabel" for="q">차량 검색<span class="pl-sub" id="plsub"></span></label>
     </div>
     <div class="searchrow">
+      <svg class="qicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.4"/><path d="M15.6 15.6 21 21"/></svg>
       <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="차종 이름 또는 초성">
       <button id="clear" aria-label="차량 검색 지우기">✕</button>
     </div>
