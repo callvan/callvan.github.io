@@ -548,6 +548,8 @@
     var mbox = d.querySelector('.rmeta');
     mbox.innerHTML = meta.join('<span class="sep">·</span>');
     if(!c.f || fpx===null){
+      var sp=document.createElement('span'); sp.className='sep'; sp.textContent='·';
+      mbox.appendChild(sp);
       var w=document.createElement('em'); w.className='rmeta-warn'; w.textContent='부품가 확인';
       mbox.appendChild(w);
     }
