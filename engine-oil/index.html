@@ -400,7 +400,8 @@
 
   var IDX = D.cars.map(function(c,i){
     var nospace = c.n.replace(/\s+/g,'');
-    return { c:c, i:i, low:c.n.toLowerCase(), sq:nospace.toLowerCase(), ch:fold(cho(nospace)) };
+    return { c:c, i:i, low:c.n.toLowerCase(), sq:nospace.toLowerCase(), ch:fold(cho(nospace)),
+             mk:(c.m||'').toLowerCase(), mkc:fold(cho(c.m||'')) };
   });
   var q = document.getElementById('q'), list = document.getElementById('list'),
       chips = document.getElementById('chips'), chiplabel = document.getElementById('chiplabel'),
@@ -424,6 +425,12 @@
     if(isJamo(j)){
       if(x.ch.indexOf(j)===0) return 4;
       if(x.ch.indexOf(j)>=0) return 5;
+    }
+    /* 제조사 이름으로도 찾기 — '쌍용', '제네시스', '르노' 처럼 브랜드만 쳐도 그 브랜드 차종이 나온다 */
+    if(x.mk){
+      if(x.mk===t) return 6;
+      if(x.mk.indexOf(t)===0) return 7;
+      if(isJamo(j) && x.mkc.indexOf(j)===0) return 7;
     }
     return 99;
   }
