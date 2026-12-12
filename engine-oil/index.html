@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>엔진오일 견적 계산기 · 오토오아시스 롯데마트 장유점</title>
+<meta name="description" content="차종을 고르면 엔진오일·오일필터·에어크리너·작업비를 부가세 포함 금액으로 바로 계산하는 매장용 견적 계산기. 오토오아시스 롯데마트 장유점(김해).">
+<meta name="theme-color" content="#12151b">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%2312151b'/%3E%3Cpath d='M32 11c6.5 8.8 12.5 15 12.5 22.4A12.5 12.5 0 0 1 32 45.9a12.5 12.5 0 0 1-12.5-12.5C19.5 26 25.5 19.8 32 11z' fill='%23f5a300'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=JetBrains+Mono:wght@400;700&display=swap">
+<script src="data.js"></script>
+<style>
+  :root{
+    --ink:#171a1f; --ink-2:#4c5057; --muted:#8a8478;
+    --paper:#f8f5ec; --paper-2:#efe9db; --line:#dcd5c4;
+    --bg:#eae4d6; --card:#fffdf7;
+    --amber:#f5a300; --amber-deep:#8a5a00; --amber-soft:#fdf0cf;
+    --red:#b23c2a;
+    --shadow:0 1px 2px rgba(30,25,10,.10), 0 8px 24px -12px rgba(30,25,10,.35);
+    --font-display:'Black Han Sans','Jua',sans-serif;
+    --font-body:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
+    --font-num:'JetBrains Mono','D2Coding',ui-monospace,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --ink:#eceae2; --ink-2:#b9b7ae; --muted:#8e8a80;
+      --paper:#1e222a; --paper-2:#262b34; --line:#373d48;
+      --bg:#0f1217; --card:#171b22;
+      --amber:#ffb020; --amber-deep:#ffd27a; --amber-soft:#3a2c0d;
+      --red:#ff7a63;
+      --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 30px -14px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--font-body);
+    -webkit-text-size-adjust:100%; font-size:16px; line-height:1.45;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  header{background:#12151b; color:#f2efe6; position:sticky; top:0; z-index:20;}
+  .hazard{height:6px;background:repeating-linear-gradient(45deg,var(--amber) 0 10px,#12151b 10px 20px)}
+  .hd{padding:12px 16px 11px; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .hd h1{font-family:var(--font-display); font-size:23px; margin:0; letter-spacing:.5px; font-weight:400}
+  .hd .shop{font-size:11.5px; color:#a9a49a; margin:0; letter-spacing:.2px}
+  .hd .live{margin-left:auto; font-size:10.5px; color:#8f8a80; font-family:var(--font-num)}
+  main{padding:14px 14px 0; max-width:760px; margin:0 auto}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow)}
+
+  /* ---------- picker ---------- */
+  .pick{padding:12px 12px 10px}
+  .searchrow{position:relative; display:flex; align-items:center}
+  #q{
+    width:100%; font-family:var(--font-body); font-size:16px; color:var(--ink);
+    background:var(--paper-2); border:1px solid var(--line); border-radius:11px;
+    padding:12px 40px 12px 13px; outline:none;
+  }
+  #q:focus{border-color:var(--amber); box-shadow:0 0 0 3px rgba(245,163,0,.15)}
+  #q::placeholder{color:var(--muted)}
+  #q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+  #clear{position:absolute; right:6px; width:30px; height:30px; border:0; border-radius:50%;
+    background:transparent; color:var(--muted); font-size:15px; display:none; cursor:pointer}
+  #clear.on{display:block}
+  .qhint{font-size:11px; color:var(--muted); margin:7px 2px 0; letter-spacing:.2px}
+  .chiplabel{font-size:11px; color:var(--muted); margin:13px 2px 6px; letter-spacing:.3px; font-weight:600}
+  .chips{display:flex; gap:6px; flex-wrap:wrap}
+  .chip{
+    font-family:var(--font-body); font-size:13px; color:var(--ink); background:var(--paper-2);
+    border:1px solid var(--line); border-radius:999px; padding:7px 11px; cursor:pointer; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:5px; max-width:100%; overflow:hidden;
+  }
+  .chip > span:first-child{overflow:hidden; text-overflow:ellipsis}
+  .chip:active{background:var(--amber-soft)}
+  .chip .L{font-family:var(--font-num); font-size:11px; color:var(--muted)}
+  .listhead{display:none; align-items:center; gap:8px; margin:12px 2px 4px; font-size:11.5px; color:var(--ink-2)}
+  .listhead.on{display:flex}
+  .listhead b{font-family:var(--font-num); color:var(--ink)}
+  .listhead .scrollnote{margin-left:auto; font-size:10.5px; color:var(--muted)}
+  .list{margin-top:2px; display:none}
+  .list.on{display:block; max-height:min(52vh,420px); overflow-y:auto; -webkit-overflow-scrolling:touch;
+    border-radius:10px; scrollbar-width:thin}
+  .row{
+    display:flex; align-items:center; gap:10px; padding:11px 4px; border-top:1px solid var(--line);
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .row:first-child{border-top:0}
+  .row:active{background:var(--paper-2)}
+  .row .rn{flex:1; min-width:0; font-size:15px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .row .rn b{color:var(--amber-deep); font-weight:700}
+  .row .rv{font-family:var(--font-num); font-size:12px; color:var(--ink-2); white-space:nowrap}
+  .row .rank{font-size:10px; color:var(--muted); border:1px solid var(--line); border-radius:5px; padding:1px 5px}
+  .row .rank.warn{color:var(--amber-deep); border-color:var(--amber)}
+  .empty{padding:16px 4px; color:var(--muted); font-size:14px}
+  .morebtn{width:100%; margin:8px 0 2px; padding:10px; border:1px dashed var(--line); border-radius:10px;
+    background:transparent; color:var(--ink-2); font-family:var(--font-body); font-size:13px; cursor:pointer}
+
+  /* ---------- sheet ---------- */
+  .sheet{display:none; margin-top:14px}
+  .sheet.on{display:block; animation:up .22s ease-out}
+  @keyframes up{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+  .carline{display:flex; align-items:flex-start; gap:10px; padding:2px 2px 10px}
+  .carname{font-family:var(--font-display); font-size:26px; line-height:1.15; letter-spacing:.2px}
+  .carmeta{margin-top:5px; display:flex; gap:6px; flex-wrap:wrap}
+  .tag{font-family:var(--font-num); font-size:11.5px; padding:3px 7px; border-radius:6px;
+    background:var(--paper-2); border:1px solid var(--line); color:var(--ink-2)}
+  .tag b{color:var(--ink); font-weight:700}
+  .tag.amber{background:var(--amber-soft); border-color:var(--amber); color:var(--amber-deep)}
+  .change{margin-left:auto; flex:none; background:transparent; border:1px solid var(--line); color:var(--ink-2);
+    border-radius:9px; padding:8px 11px; font-family:var(--font-body); font-size:12.5px; cursor:pointer}
+
+  /* fuel selector */
+  .fuelbox{border-top:1px solid var(--line); padding:10px 0 2px}
+  .fuelhead{display:flex; align-items:baseline; gap:8px; margin:0 2px 7px}
+  .fuelhead .lbl{font-size:13px; color:var(--ink-2); font-weight:600}
+  .fuelhead .note{font-size:11px; color:var(--muted)}
+  .fuelhead .note.ask{color:var(--amber-deep); font-weight:700}
+  .fuels{display:flex; gap:6px; flex-wrap:wrap}
+  .fuel{
+    flex:1 1 0; min-width:64px; text-align:center; font-family:var(--font-body); font-size:13.5px;
+    padding:9px 6px; border:1px solid var(--line); background:var(--paper-2); color:var(--ink-2);
+    border-radius:10px; cursor:pointer;
+  }
+  .fuel.on{border-color:var(--amber); background:var(--amber-soft); color:var(--amber-deep); font-weight:700}
+
+  /* oil list */
+  .oilsec{border-top:1px solid var(--line); margin-top:10px; padding-top:10px}
+  .sechead{display:flex; align-items:baseline; gap:7px; margin:0 2px 7px}
+  .sechead .t{font-size:12.5px; font-weight:700; letter-spacing:.2px}
+  .sechead .s{font-size:11px; color:var(--muted)}
+  .sechead .s.amber{color:var(--amber-deep)}
+  .oillist{display:flex; flex-direction:column; gap:6px}
+  .oilline{
+    display:flex; align-items:center; gap:9px; padding:10px 10px; border:1px solid var(--line);
+    border-radius:11px; background:var(--paper-2); cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .oilline.sel{border-color:var(--amber); background:var(--amber-soft); box-shadow:0 0 0 2px rgba(245,163,0,.18)}
+  .otick{width:18px; height:18px; border-radius:50%; border:1.5px solid var(--line); flex:none; position:relative; background:var(--card)}
+  .oilline.sel .otick{border-color:var(--amber); background:var(--amber)}
+  .oilline.sel .otick::after{content:""; position:absolute; left:5px; top:2px; width:5px; height:10px;
+    border:solid #12151b; border-width:0 2px 2px 0; transform:rotate(42deg)}
+  .obody{flex:1; min-width:0}
+  .oname{display:block; font-size:14.5px; line-height:1.25; overflow-wrap:anywhere}
+  .otags{display:flex; gap:4px; flex-wrap:wrap; margin-top:3px}
+  .tg{font-style:normal; font-family:var(--font-num); font-size:10px; padding:1px 5px; border-radius:4px;
+    border:1px solid var(--line); color:var(--ink-2); background:var(--card)}
+  .tg.g{color:#2f6b34; border-color:#b6d3b3}
+  .tg.d{color:#2c4f7c; border-color:#b4c7dd}
+  .tg.l{color:#6b3f7a; border-color:#d3bce0}
+  .tg.h{color:#1f6f63; border-color:#a9d6cd}
+  .tg.dual{color:var(--amber-deep); border-color:var(--amber); font-weight:700}
+  @media (prefers-color-scheme:dark){
+    .tg.g{color:#9fd8a4; border-color:#33543a}
+    .tg.d{color:#a8c6ea; border-color:#2f4664}
+    .tg.l{color:#d8b6e6; border-color:#4a3357}
+    .tg.h{color:#96ded0; border-color:#28544c}
+  }
+  .oprice{flex:none; text-align:right; font-family:var(--font-num); line-height:1.1}
+  .oprice b{display:block; font-size:15px; letter-spacing:-.3px}
+  .oprice small{font-size:9.5px; color:var(--muted); font-family:var(--font-body)}
+  .oilmore{margin-top:8px}
+  .morebtn2{width:100%; padding:9px; border:1px dashed var(--line); border-radius:10px; background:transparent;
+    color:var(--ink-2); font-family:var(--font-body); font-size:12.5px; cursor:pointer}
+  .others{display:none; margin-top:7px}
+  .others.on{display:flex; flex-direction:column; gap:6px}
+
+  /* selected oil line */
+  .oilcalc{margin:10px 0 2px; padding:10px 11px; border-radius:11px; background:var(--paper);
+    border:1px solid var(--line); display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .oilcalc .f{font-family:var(--font-num); font-size:13px; color:var(--ink-2)}
+  .oilcalc .f b{font-size:15px; color:var(--ink)}
+  .oilcalc .edit{margin-left:auto; border:1px solid var(--line); background:var(--card); color:var(--ink-2);
+    border-radius:8px; padding:5px 9px; font-family:var(--font-body); font-size:11.5px; cursor:pointer}
+  .oiltip{display:none; margin:6px 2px 0; font-size:12px; line-height:1.35; color:var(--amber-deep)}
+  .oiltip.on{display:block}
+
+  .ctrl{display:flex; align-items:center; gap:10px; padding:11px 0; border-top:1px solid var(--line); margin-top:8px}
+  .ctrl > label{font-size:13px; color:var(--ink-2); flex:none; width:76px}
+  #aircode{flex:1; min-width:0; font-family:var(--font-num); font-size:12px; color:var(--ink-2);
+    letter-spacing:-.2px; overflow-wrap:anywhere}
+  .switch{position:relative; margin-left:auto; flex:none}
+  .switch input{position:absolute; opacity:0; width:0; height:0}
+  .switch span.sw{display:block; width:50px; height:30px; border-radius:999px; background:var(--line); position:relative; transition:.15s}
+  .switch span.sw::after{content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%;
+    background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.25); transition:.15s}
+  .switch input:checked + span.sw{background:var(--amber)}
+  .switch input:checked + span.sw::after{transform:translateX(20px)}
+
+  /* ---------- receipt ---------- */
+  .receipt{position:relative; margin:16px 0 0; padding:16px 14px 14px; background:var(--paper);
+    border-radius:10px; box-shadow:var(--shadow)}
+  .receipt::before,.receipt::after{content:""; position:absolute; left:0; right:0; height:9px;
+    background-size:14px 14px; background-repeat:repeat-x}
+  .receipt::before{top:-8px; background-image:
+      linear-gradient(135deg, var(--paper) 50%, transparent 50%),
+      linear-gradient(225deg, var(--paper) 50%, transparent 50%);
+    background-position:0 0, 7px 0;}
+  .receipt::after{bottom:-8px; background-image:
+      linear-gradient(45deg, var(--paper) 50%, transparent 50%),
+      linear-gradient(-45deg, var(--paper) 50%, transparent 50%);
+    background-position:0 0, 7px 0;}
+  .rhead{display:flex; align-items:baseline; gap:8px; padding-bottom:10px}
+  .rhead .t{font-family:var(--font-display); font-size:15px; letter-spacing:.4px}
+  .rhead .d{margin-left:auto; font-family:var(--font-num); font-size:10.5px; color:var(--muted)}
+  .rrow{display:grid; grid-template-columns:minmax(0,1fr) auto 92px; align-items:center; gap:6px; padding:7px 0; font-size:14.5px}
+  .rrow .lb{color:var(--ink); overflow-wrap:anywhere}
+  .rrow .lb small{display:block; font-size:11px; color:var(--muted); margin-top:1px}
+  .rrow .calc{font-family:var(--font-num); font-size:11px; color:var(--muted); text-align:right; white-space:nowrap}
+  .rrow .amt{font-family:var(--font-num); font-size:17px; text-align:right; letter-spacing:-.3px}
+  .rrow .amt.incl{color:var(--ink)}
+  .amt{font-family:var(--font-num); letter-spacing:-.3px}
+  .amt.btn{border:0; background:transparent; color:var(--ink); cursor:pointer; padding:0;
+    border-bottom:1px dashed var(--line)}
+  .rrow .amt.unknown{color:var(--amber-deep); font-size:13px; font-family:var(--font-body)}
+  .editbox{display:flex; flex-wrap:wrap; gap:5px; align-items:center; justify-content:flex-end}
+  .amtin{font-family:var(--font-num); font-size:16px; text-align:right; width:112px; color:var(--ink);
+    background:var(--amber-soft); border:1px solid var(--amber); border-radius:6px; padding:4px 6px; outline:none}
+  .edhint{font-size:10px; color:var(--amber-deep); font-family:var(--font-body); line-height:1.25; text-align:right}
+  .divider{height:0; border-top:1px dashed var(--line); margin:8px 0}
+  .rrow.sub .lb,.rrow.sub .amt{font-weight:700}
+  .subnote{margin:-2px 0 6px 0; font-size:10.5px; color:var(--muted); font-family:var(--font-num); text-align:right}
+  .total{margin-top:10px; padding-top:12px; border-top:3px solid var(--ink); display:flex; align-items:flex-end; gap:10px}
+  .total .tlabel{font-size:12px; color:var(--ink-2); padding-bottom:6px; line-height:1.3}
+  .total .tnum{margin-left:auto; font-family:var(--font-num); font-size:38px; font-weight:700; letter-spacing:-1.5px; line-height:1}
+  .total .tnum.flash{animation:flash .45s ease-out}
+  @keyframes flash{0%{transform:scale(1); color:var(--amber-deep)} 40%{transform:scale(1.06)} 100%{transform:scale(1); color:var(--ink)}}
+  .total .unit{font-family:var(--font-body); font-size:15px; font-weight:700; margin-left:3px; letter-spacing:0}
+  .warn{margin-top:10px; font-size:11.5px; color:var(--red); line-height:1.35; display:none}
+  .warn.on{display:block}
+  .note{margin:14px 4px 0; font-size:11.5px; color:var(--muted); line-height:1.5}
+  .foot{margin:18px 2px 0; font-size:11px; color:var(--muted); line-height:1.6}
+
+  @media (min-width:900px){
+    main{max-width:1080px; display:grid; grid-template-columns:360px minmax(0,1fr); gap:22px; align-items:start}
+    .sheet{margin-top:0}
+    .total .tnum{font-size:46px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hazard"></div>
+  <div class="hd">
+    <h1>엔진오일 견적</h1>
+    <p class="shop" id="shop">오토오아시스 롯데마트 장유점</p>
+    <span class="live" id="upd"></span>
+  </div>
+</header>
+
+<main>
+  <section class="card pick" id="pick">
+    <div class="searchrow">
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="차종 검색 — 스, 스포티지, ㅅㅍㅌㅈ">
+      <button id="clear" aria-label="지우기">✕</button>
+    </div>
+    <p class="qhint">이름 일부만 쳐도 되고, 초성(ㅅㅍㅌㅈ)으로도 찾습니다.</p>
+    <div class="chiplabel" id="chiplabel">자주 찾는 차종</div>
+    <div class="chips" id="chips"></div>
+    <div class="listhead" id="listhead"><span id="listcount"></span><span class="scrollnote">목록을 밀면 더 나옵니다</span></div>
+    <div class="list" id="list"></div>
+    <button class="morebtn" id="allbtn">전체 차종 보기</button>
+  </section>
+
+  <section class="sheet" id="sheet">
+    <div class="carline">
+      <div style="min-width:0">
+        <div class="carname" id="carname">—</div>
+        <div class="carmeta" id="carmeta"></div>
+      </div>
+      <button class="change" id="change">차종 변경</button>
+    </div>
+
+    <div class="fuelbox">
+      <div class="fuelhead">
+        <span class="lbl">연료</span>
+        <span class="note" id="fuelnote"></span>
+      </div>
+      <div class="fuels" id="fuels"></div>
+    </div>
+
+    <div class="oilsec">
+      <div class="sechead">
+        <span class="t" id="recTitle">추천 오일</span>
+        <span class="s" id="recSub">맨 위가 기본 선택입니다</span>
+      </div>
+      <div class="oillist" id="oilrec"></div>
+      <div class="oilmore" id="oilmoreWrap">
+        <button class="morebtn2" id="oilmoreBtn">그 밖의 선택</button>
+        <div class="others" id="oilothers"></div>
+      </div>
+      <div class="oilcalc" id="oilcalc"></div>
+      <div class="oiltip" id="oiltip"></div>
+    </div>
+
+    <div class="ctrl">
+      <label for="air">에어크리너</label>
+      <span id="aircode"></span>
+      <span class="switch"><input type="checkbox" id="air"><span class="sw"></span></span>
+    </div>
+
+    <div class="receipt">
+      <div class="rhead"><span class="t">견 적 서</span><span class="d" id="rdate"></span></div>
+      <div id="rows"></div>
+      <div class="divider"></div>
+      <div class="rrow sub"><span class="lb">부품 합계<small>부가세 포함</small></span><span class="calc">오일+부품</span><span class="amt" id="sub">0</span></div>
+      <div class="subnote" id="subnote"></div>
+      <div class="rrow"><span class="lb">작업비<small id="tiertxt"></small></span><span class="calc">부가세 포함</span><span class="amt" id="labor">0</span></div>
+      <div class="total">
+        <div class="tlabel">합계<br><span style="color:var(--muted)">부가세 포함</span></div>
+        <div class="tnum" id="total">0<span class="unit">원</span></div>
+      </div>
+      <div class="warn" id="warn"></div>
+    </div>
+    <p class="note">화면의 모든 금액은 부가세 포함 금액입니다. 오일·부품은 부가세 별도 단가에 10%를 한 번만 더해 표시하고, 작업비는 차급별 부가세 포함 금액을 그대로 더합니다. 숫자를 누르면 <b>부가세 포함 금액</b>을 고칠 수 있고(내부 저장은 별도 단가로 환산), 고친 값은 이 기기에 저장됩니다.</p>
+  </section>
+  <p class="foot" id="foot"></p>
+</main>
+
+<script>
+(function(){
+  var D = window.EO;
+  var LS = window.localStorage;
+  function get(k,d){ try{ var v=LS.getItem(k); return v===null?d:v; }catch(e){ return d; } }
+  function set(k,v){ try{ LS.setItem(k,v); }catch(e){} }
+  function num(v,d){ var n=parseInt(String(v).replace(/[^\d]/g,""),10); return isNaN(n)?d:n; }
+  function fmt(n){ return (n||0).toLocaleString('ko-KR'); }
+  function incl(n){ return Math.round((n||0)*1.1); }          /* 부가세 별도 → 포함 */
+  function ceilL(l){ return Math.max(1, Math.ceil(Math.round(l*10)/10)); }
+
+  var LABOR = D.labor;
+  var OIL_BY_ID = {}; D.oils.forEach(function(o){ OIL_BY_ID[o.id]=o; });
+  var CAR_KEY = {}; D.cars.forEach(function(c){ CAR_KEY[c.m+"|"+c.n]=c; });
+  var FUEL_NAME = {g:'가솔린', d:'디젤', l:'LPG', h:'하이브리드'};
+  var FUEL_ORDER = ['g','d','l','h'];
+
+  /* 연료별 추천 오일 — 맨 앞이 기본 선택 */
+  var REC = {
+    g: ['kixx-gx7-5w30','kixx-gx5-5w30','kixx-g1-5w30','ao-classic-gas','kixx-gx7-0w30',
+        'kixx-gx7-5w20','kixx-gx7-0w20','kixx-g1fe-5w20','agip-p1-5w30'],
+    d: ['kixx-d1-5w30','kixx-d1-5w40','agip-p1-c23','ao-classic-diesel','kixx-hd1-10w30'],
+    l: ['kixx-lpg-10w30'],
+    h: ['kixx-hybrid-0w20','kixx-gx7-0w20','castrol-edge-0w20']
+  };
+
+  document.getElementById('shop').textContent = D.shop;
+  document.getElementById('upd').textContent = D.updated.replace(/-/g,'.') + ' 가격표';
+  document.getElementById('foot').textContent = '차종·엔진오일량: 매장 오일가격기준표(23.04) · 부품가: BOSCH 가격표 + 현대정품 POS(2026-12-12) · 오일가: 윤활류 가격표 (모두 ' + D.updated + ' 기준) · 화면 금액은 부가세 포함';
+
+  var S = {
+    car: null,
+    fuel: '',
+    oil: null,
+    air: get('eo:air','1')!=='0'   /* 기본 켜짐 — 사용자가 끈 경우('0')만 꺼진 채로 남는다 */
+  };
+
+  function oilBase(id){ var ov=get('eo:op:'+id,''); return ov!=='' ? num(ov,0) : OIL_BY_ID[id].p; }
+  function oilIncl(id){ return incl(oilBase(id)); }
+  function partBase(c){                                   /* 부가세 별도 단가 */
+    if(!c) return null;
+    var code = c.f ? c.f : null;
+    var cov = code ? get('eo:pp:'+code+'@'+c.m+'|'+c.n,'') : '';
+    if(cov!=='') return num(cov,0);
+    var ov = code ? get('eo:pp:'+code,'') : '';
+    if(ov!=='') return num(ov,0);
+    if(c.pf) return c.pf;                                 /* 그 차종만의 단가(품번보다 우선) */
+    if(code && D.parts[code]) return D.parts[code][0];
+    return null;
+  }
+  function airBase(c){
+    if(!c || !c.a) return null;
+    var ov=get('eo:pp:'+c.a,''); if(ov!=='') return num(ov,0);
+    var p=D.parts[c.a]; return p?p[0]:null;
+  }
+  /* 스위치 옆 — 품번과 부가세 포함 단가를 함께 보여 켜기 전에 가격을 알 수 있게 */
+  function refreshAirCode(){
+    var el=document.getElementById('aircode'), c=S.car;
+    if(!c){ el.textContent=''; return; }
+    if(!c.a){ el.textContent='부품번호 미확인'; return; }
+    var b = airBase(c);
+    el.textContent = c.a + ' · ' + ((b===null||b===undefined) ? '가격 미확인' : fmt(incl(b))+'원');
+  }
+  function fuelLabel(list){ return list.join('·'); }
+  function oilTagsHTML(o){
+    if(o.d) return '<em class="tg dual">가솔린·디젤 겸용</em><em class="tg">'+o.v+'</em>';
+    var fc = FUEL_ORDER.filter(function(k){ return FUEL_NAME[k]===o.f[0]; })[0] || 'g';
+    return '<em class="tg '+fc+'">'+o.f[0]+'</em><em class="tg">'+o.v+'</em>';
+  }
+
+  /* ================= 차종 검색 ================= */
+  var CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+  function cho(s){ var r=''; for(var i=0;i<s.length;i++){ var c=s.charCodeAt(i)-0xAC00;
+    r += (c>=0 && c<11172) ? CHO[Math.floor(c/588)] : s[i]; } return r; }
+  function fold(s){ return s.replace(/ㄲ/g,'ㄱ').replace(/ㄸ/g,'ㄷ').replace(/ㅃ/g,'ㅂ')
+                       .replace(/ㅆ/g,'ㅅ').replace(/ㅉ/g,'ㅈ').replace(/ㅐ/g,'ㅏ').replace(/ㅔ/g,'ㅓ'); }
+  function isJamo(v){ return /^[ㄱ-ㅎ]+$/.test(v); }
+
+  var IDX = D.cars.map(function(c,i){
+    var nospace = c.n.replace(/\s+/g,'');
+    return { c:c, i:i, low:c.n.toLowerCase(), sq:nospace.toLowerCase(), ch:fold(cho(nospace)) };
+  });
+  var q = document.getElementById('q'), list = document.getElementById('list'),
+      chips = document.getElementById('chips'), chiplabel = document.getElementById('chiplabel'),
+      allbtn = document.getElementById('allbtn'), listhead=document.getElementById('listhead'),
+      listcount=document.getElementById('listcount');
+  var PAGE = 12, shown = PAGE, mode = 'chips', hits = [];
+
+  function wordStart(hay, needle){
+    if(hay.indexOf(needle)===0) return true;
+    var re = new RegExp('(^|[\\s(\\[])'+needle.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+    return re.test(hay);
+  }
+  /* 점수: 낮을수록 위. 0 완전일치 1 이름시작 2 단어시작 3 부분 4 초성시작 5 초성단어시작 6 초성부분 */
+  function scoreOne(x, token){
+    var t = token.toLowerCase();
+    if(x.low===t) return 0;
+    if(x.low.indexOf(t)===0) return 1;
+    if(wordStart(x.low,t)) return 2;
+    if(x.low.indexOf(t)>=0) return 3;
+    var j = fold(t);
+    if(isJamo(j)){
+      if(x.ch.indexOf(j)===0) return 4;
+      if(x.ch.indexOf(j)>=0) return 5;
+    }
+    return 99;
+  }
+  function searchScore(x, tokens){
+    var worst = 0;
+    for(var i=0;i<tokens.length;i++){
+      var s = scoreOne(x, tokens[i]);
+      if(s===99) return 99;
+      if(s>worst) worst = s;
+    }
+    return worst;
+  }
+  /* 모델 이름(엔진·연료 표기 앞까지) — 같은 모델이 목록 위쪽을 다 차지하지 않게 한 줄씩 먼저 보여 준다 */
+  function headOf(n){
+    var toks=n.split(/\s+/), out=[];
+    for(var i=0;i<toks.length;i++){
+      if(i>0 && (/^\d/.test(toks[i]) || /^(가솔린|디젤|LPG|LPI|LPe|하이브리드|HEV|PHEV|터보|T-GDi|GDi)/i.test(toks[i]))) break;
+      out.push(toks[i]);
+    }
+    return out.join(' ') || n;
+  }
+  function spreadByModel(arr){
+    var buckets={}, heads=[];
+    arr.forEach(function(x){ var h=headOf(x.c.n); if(!buckets[h]){buckets[h]=[]; heads.push(h);} buckets[h].push(x); });
+    var max=0; heads.forEach(function(h){ if(buckets[h].length>max) max=buckets[h].length; });
+    var out=[];
+    for(var r=0;r<max;r++) heads.forEach(function(h){ if(buckets[h][r]) out.push(buckets[h][r]); });
+    return out;
+  }
+  function highlight(name, tokens){
+    var out = name, low = name.toLowerCase();
+    tokens.forEach(function(t){
+      if(isJamo(fold(t.toLowerCase()))) return;
+      var k = low.indexOf(t.toLowerCase());
+      if(k<0) return;
+      out = out.slice(0,k)+'<b>'+out.slice(k,k+t.length)+'</b>'+out.slice(k+t.length);
+      low = out.toLowerCase();
+    });
+    return out;
+  }
+
+  function carChip(c){
+    var b=document.createElement('button'); b.className='chip';
+    b.innerHTML = '<span></span><span class="L">'+c.l+'L</span>';
+    b.firstChild.textContent = c.n;
+    b.onclick = function(){ selectCar(c); };
+    return b;
+  }
+  function recents(){ try{ return JSON.parse(get('eo:recent','[]')).map(function(k){return CAR_KEY[k];}).filter(Boolean); }catch(e){ return []; } }
+  function renderChips(){
+    chips.innerHTML='';
+    var r = recents();
+    chiplabel.textContent = r.length ? '최근 · 자주 찾는 차종' : '자주 찾는 차종';
+    var shownKeys = {};
+    r.forEach(function(c){ if(shownKeys[c.m+c.n]) return; shownKeys[c.m+c.n]=1; chips.appendChild(carChip(c)); });
+    D.popular.slice(0, r.length?6:16).forEach(function(nm){
+      if(shownKeys['pop'+nm]) return;
+      var c = D.cars.filter(function(x){return x.n===nm;})[0];
+      if(c){ shownKeys[c.m+c.n]=1; shownKeys['pop'+nm]=1; chips.appendChild(carChip(c)); }
+    });
+  }
+
+  function rowEl(c, tokens){
+    var d=document.createElement('div'); d.className='row';
+    var fpx = c.f ? (D.parts[c.f]?D.parts[c.f][0]:null) : null;
+    d.innerHTML='<div class="rn"></div><span class="rank"></span><span class="rv"></span>';
+    var rn = d.querySelector('.rn');
+    rn.innerHTML = highlight(c.n, tokens || []);
+    d.querySelector('.rank').textContent = c.m;
+    d.querySelector('.rv').textContent = c.l+'L → '+ceilL(c.l)+'L';
+    if(!c.f || fpx===null) d.querySelector('.rank').classList.add('warn');
+    d.onclick=function(){ selectCar(c); };
+    return d;
+  }
+
+  function renderHits(){
+    list.innerHTML='';
+    if(!hits.length){
+      var e=document.createElement('div'); e.className='empty';
+      e.textContent='찾는 차종이 없습니다. 다른 이름이나 초성으로 검색해 보세요.';
+      list.appendChild(e); list.classList.add('on');
+      listhead.classList.add('on'); listcount.textContent='0대';
+      allbtn.style.display='none'; return;
+    }
+    var tokens = q.value.trim() ? q.value.trim().split(/\s+/) : [];
+    hits.slice(0, shown).forEach(function(x){ list.appendChild(rowEl(x.c, tokens)); });
+    list.classList.add('on');
+    listhead.classList.add('on');
+    listcount.innerHTML = '검색 결과 <b>'+hits.length+'대</b>' + (hits.length>shown ? ' · '+shown+'대 표시' : '');
+    listhead.querySelector('.scrollnote').style.display = (hits.length>shown) ? '' : 'none';
+    allbtn.style.display = (hits.length>shown) ? 'block' : 'none';
+    allbtn.textContent = '더 보기 (' + (hits.length-shown) + '대)';
+  }
+
+  function runSearch(resetPage){
+    var v = q.value.trim();
+    document.getElementById('clear').classList.toggle('on', !!v);
+    if(resetPage!==false) shown = PAGE;
+    if(!v){
+      list.classList.remove('on'); list.innerHTML=''; listhead.classList.remove('on');
+      if(mode!=='all'){ allbtn.textContent='전체 차종 보기'; allbtn.style.display='block'; }
+      else { hits = IDX.slice().map(function(x){return x;}); renderHits(); }
+      return;
+    }
+    var tokens = v.split(/\s+/);
+    var scored = [];
+    var rec = {}; recents().forEach(function(c){ rec[c.m+'|'+c.n]=1; });
+    var pop = {}; D.popular.forEach(function(n){ pop[n]=1; });
+    IDX.forEach(function(x){
+      var s = searchScore(x, tokens);
+      if(s<99) scored.push({x:x, s:s,
+        r: rec[x.c.m+'|'+x.c.n] ? 0 : 1,
+        p: pop[x.c.n] ? 0 : 1 });
+    });
+    scored.sort(function(a,b){
+      return (a.s-b.s) || (a.r-b.r) || (a.p-b.p) || (a.x.i-b.x.i);
+    });
+    hits = spreadByModel(scored.map(function(o){ return o.x; }));
+    renderHits();
+  }
+
+  q.addEventListener('input', function(){ mode='search'; runSearch(true); });
+  document.getElementById('clear').onclick=function(){ q.value=''; mode='chips'; runSearch(true); q.focus(); };
+  allbtn.onclick=function(){
+    shown += PAGE; if(q.value.trim()) runSearch(false); else { hits = IDX.slice(); renderHits(); }
+  };
+  list.addEventListener('scroll', function(){
+    if(list.scrollTop + list.clientHeight >= list.scrollHeight - 24){
+      if(hits.length > shown){ shown += PAGE; renderHits(); }
+    }
+  });
+
+  /* ================= 차종 선택 ================= */
+  var sheet = document.getElementById('sheet');
+
+  function selectCar(c){
+    S.car = c;
+    set('eo:car', c.m+'|'+c.n);
+    var r = recents().filter(function(x){return !(x.m===c.m && x.n===c.n);});
+    r.unshift(c); set('eo:recent', JSON.stringify(r.slice(0,8).map(function(x){return x.m+'|'+x.n;})));
+    if(!wide()) document.getElementById('pick').style.display='none';
+    sheet.classList.add('on');
+    S.fuel = c.fu || '';
+    S.oil = S.fuel ? REC[S.fuel][0] : null;
+    if(S.oil) set('eo:oil', S.oil);
+    document.getElementById('oilothers').classList.remove('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+    drawCar(); drawFuels(); renderOil(); compute();
+  }
+  function wide(){ try{ return window.matchMedia('(min-width:900px)').matches; }catch(e){ return false; } }
+
+  function drawCar(){
+    var c=S.car;
+    document.getElementById('carname').textContent=c.n;
+    var meta=document.getElementById('carmeta'); meta.innerHTML='';
+    function tag(cls,html){ var s=document.createElement('span'); s.className='tag '+cls; s.innerHTML=html; meta.appendChild(s); }
+    tag('', '오일 <b>'+c.l+'L</b> → <b>'+ceilL(c.l)+'L</b>');
+    tag('amber','작업비 <b>'+c.t+'</b> '+fmt(LABOR[c.t]));
+    tag('', c.m);
+    refreshAirCode();
+    document.getElementById('tiertxt').textContent = c.t;
+  }
+
+  function drawFuels(){
+    var box=document.getElementById('fuels'); box.innerHTML='';
+    FUEL_ORDER.forEach(function(f){
+      var b=document.createElement('button');
+      b.className='fuel'+(S.fuel===f?' on':'');
+      b.type='button';
+      b.textContent=FUEL_NAME[f];
+      b.onclick=function(){ setFuel(f); };
+      box.appendChild(b);
+    });
+    var note=document.getElementById('fuelnote');
+    if(!S.car.fu){ note.textContent='차종명에 연료 표기가 없습니다 — 연료를 골라 주세요'; note.className='note ask'; }
+    else { note.textContent='차종명 기준 · 다르면 눌러서 바꾸세요'; note.className='note'; }
+  }
+
+  function setFuel(f){
+    S.fuel = f;
+    S.oil = REC[f][0];
+    set('eo:oil', S.oil);
+    drawFuels(); renderOil(); compute();
+  }
+
+  /* ================= 오일 목록 ================= */
+  function oilLine(id, sel){
+    var o=OIL_BY_ID[id];
+    var d=document.createElement('div');
+    d.className='oilline'+(sel?' sel':'');
+    d.setAttribute('data-id', id);
+    d.innerHTML = '<span class="otick"></span>'+
+      '<span class="obody"><span class="oname"></span><span class="otags">'+oilTagsHTML(o)+'</span></span>'+
+      '<span class="oprice"><b>'+fmt(oilIncl(id))+'</b><small>원/L · 포함</small></span>';
+    d.querySelector('.oname').textContent = o.n;
+    d.onclick=function(){ S.oil=id; set('eo:oil',id); renderOil(); compute(); };
+    return d;
+  }
+
+  function renderOil(){
+    var recBox=document.getElementById('oilrec'), otherBox=document.getElementById('oilothers'),
+        title=document.getElementById('recTitle'), sub=document.getElementById('recSub'),
+        moreBtn=document.getElementById('oilmoreBtn');
+    recBox.innerHTML=''; otherBox.innerHTML='';
+
+    if(!S.fuel){
+      title.textContent='추천 오일';
+      sub.textContent='연료를 고르면 차에 맞는 오일이 나옵니다';
+      sub.className='s amber';
+      var msg=document.createElement('div'); msg.className='empty';
+      msg.textContent='위에서 연료를 먼저 골라 주세요. (가솔린 / 디젤 / LPG / 하이브리드)';
+      recBox.appendChild(msg);
+      otherBox.classList.add('on');
+      moreBtn.style.display='none';
+      D.oils.forEach(function(o){ otherBox.appendChild(oilLine(o.id, S.oil===o.id)); });
+    } else {
+      var rec = REC[S.fuel].filter(function(id){ return OIL_BY_ID[id]; });
+      title.textContent='추천 오일 · '+FUEL_NAME[S.fuel];
+      sub.textContent='맨 위가 기본 선택';
+      sub.className='s';
+      rec.forEach(function(id){ recBox.appendChild(oilLine(id, S.oil===id)); });
+
+      var others = D.oils.filter(function(o){ return rec.indexOf(o.id)<0; });
+      var dual = others.filter(function(o){ return o.d; });
+      var rest = others.filter(function(o){ return !o.d; });
+      var ordered = dual.concat(rest);
+      ordered.forEach(function(o){ otherBox.appendChild(oilLine(o.id, S.oil===o.id)); });
+      moreBtn.textContent='그 밖의 선택 ('+ordered.length+'개) — 겸용·다른 연료용';
+      moreBtn.style.display='block';
+    }
+    drawOilCalc();
+  }
+
+  document.getElementById('oilmoreBtn').onclick=function(){
+    var box=document.getElementById('oilothers');
+    box.classList.toggle('on');
+    this.textContent = box.classList.contains('on')
+      ? '그 밖의 선택 접기'
+      : '그 밖의 선택 ('+box.children.length+'개) — 겸용·다른 연료용';
+  };
+
+  function drawOilCalc(){
+    var box=document.getElementById('oilcalc');
+    box.innerHTML='';
+    if(!S.oil){
+      box.innerHTML='<span class="f">엔진오일 — <b>연료를 골라 주세요</b></span>';
+      return;
+    }
+    var o=OIL_BY_ID[S.oil], L=S.car?ceilL(S.car.l):0, up=oilIncl(S.oil);
+    box.innerHTML = '<span class="f">'+L+'L × '+fmt(up)+'원(포함) = <b>'+fmt(L*up)+'원</b></span>'+
+      '<button class="edit" data-k="oil" type="button">단가 수정</button>';
+    var tip=document.getElementById('oiltip'), msg='';
+    if(o.d) msg='가솔린·디젤 겸용 오일입니다' + (S.fuel==='h' ? ' — 하이브리드 차에는 기본으로 잡지 않습니다' : '');
+    if(S.fuel==='d' && o.f.indexOf('디젤')<0 && !o.d) msg='디젤 차량입니다 — 디젤(C2/C3) 오일을 고르세요';
+    if(S.fuel==='g' && o.f.indexOf('가솔린')<0 && !o.d) msg='가솔린 차량입니다 — 가솔린용 오일을 고르세요';
+    if(S.fuel==='h' && o.id!=='kixx-hybrid-0w20' && o.id.indexOf('0w20')<0) msg='하이브리드 차량입니다 — 하이브리드·0W-20 오일을 권합니다';
+    if(S.fuel==='l' && o.f.indexOf('LPG')<0) msg='LPG 차량입니다 — LPG 오일을 고르세요';
+    tip.textContent=msg; tip.classList.toggle('on', !!msg);
+  }
+
+  document.getElementById('air').checked = S.air;
+  document.getElementById('air').onchange=function(){ S.air=this.checked; set('eo:air', S.air?'1':'0'); compute(); };
+
+  /* ================= 단가 수정 (부가세 별도 기준) ================= */
+  sheet.addEventListener('click', function(e){
+    var b=e.target.closest('[data-k]');
+    if(!b || sheet.querySelector('.amtin')) return;
+    e.preventDefault();
+    var k=b.getAttribute('data-k');
+    var base = k==='oil' ? (S.oil?oilBase(S.oil):null) : (k==='filter'?partBase(S.car):airBase(S.car));
+    var box=document.createElement('span'); box.className='editbox';
+    var inp=document.createElement('input');
+    inp.className='amtin'; inp.type='number'; inp.inputMode='numeric'; inp.step='10';
+    /* 입력칸은 매장에서 보는 부가세 포함 금액. 저장할 때만 별도 단가로 환산한다. */
+    inp.value = (base===null||base===undefined) ? '' : incl(base);
+    var hint=document.createElement('span'); hint.className='edhint';
+    function upd(){ var v=inp.value.trim();
+      hint.textContent = v==='' ? '부가세 포함 금액' : '포함 '+fmt(num(v,0))+' · 별도 '+fmt(Math.round(num(v,0)/1.1))+'원 저장'; }
+    inp.addEventListener('input', upd); upd();
+    box.appendChild(inp); box.appendChild(hint);
+    b.style.display='none';
+    b.parentNode.insertBefore(box, b);
+    if(b.closest('.rrow')) box.style.gridColumn='1 / -1';
+    inp.focus(); try{ inp.select(); }catch(err){}
+    var done=false;
+    function commit(ok){
+      if(done) return; done=true;
+      var v=inp.value.trim();
+      if(ok && v!==''){
+        var n=Math.round(num(v,0)/1.1);   /* 포함 → 별도 (×1.1은 표시할 때 한 번만) */
+        if(k==='oil' && S.oil) set('eo:op:'+S.oil, String(n));
+        else if(k==='filter' && S.car.f) set(S.car.pf ? 'eo:pp:'+S.car.f+'@'+S.car.m+'|'+S.car.n : 'eo:pp:'+S.car.f, String(n));
+        else if(k==='air' && S.car.a) set('eo:pp:'+S.car.a, String(n));
+      }
+      if(box.parentNode) box.parentNode.removeChild(box);
+      b.style.display='';
+      if(k==='oil') renderOil();
+      compute();
+    }
+    inp.addEventListener('blur', function(){ commit(true); });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ ev.preventDefault(); inp.blur(); }
+      if(ev.key==='Escape'){ commit(false); }
+    });
+  });
+
+  /* ================= 계산 ================= */
+  function rowHTML(label, code, calc, inclAmt, key, unknown, muted){
+    var amt;
+    if(muted) amt = '<span class="amt" style="color:var(--muted);font-size:14px">—</span>';
+    else if(unknown) amt = '<button class="amt btn unknown" data-k="'+key+'" type="button">입력</button>';
+    else amt = '<button class="amt btn" data-k="'+key+'" type="button">'+fmt(inclAmt)+'</button>';
+    return '<div class="rrow"><span class="lb">'+label+(code?'<small>'+code+'</small>':'')+'</span>'+
+           '<span class="calc">'+calc+'</span>'+amt+'</div>';
+  }
+
+  function compute(){
+    var c=S.car; if(!c) return;
+    var L=ceilL(c.l);
+    var oilOk = !!S.oil;
+    var oilB = oilOk ? L*oilBase(S.oil) : 0;      /* 부가세 별도 */
+    var oilI = oilOk ? L*oilIncl(S.oil) : 0;      /* 부가세 포함 */
+    var fb = partBase(c), ab = airBase(c);
+    refreshAirCode();
+    var fbI = fb===null?0:incl(fb);
+    var abI = ab===null?0:incl(ab);
+    var unknownFilter = (fb===null), unknownAir = S.air && (ab===null);
+
+    var base = oilB + (fb||0) + (S.air?(ab||0):0);
+    var disp = oilI + (fbI||0) + (S.air?(abI||0):0);
+    var vat  = disp - base;
+    var labor = LABOR[c.t]||0;
+    var total = disp + labor;
+
+    var html='';
+    html += rowHTML('엔진오일', oilOk?OIL_BY_ID[S.oil].n:'오일 미선택',
+      oilOk ? (L+'L × '+fmt(oilIncl(S.oil))) : '', oilI, 'oil', false, !oilOk);
+    html += rowHTML('오일필터', c.f ? c.f : (c.fx||'부품번호 미확인'), '', fbI, 'filter', unknownFilter, false);
+    if(S.air){
+      html += rowHTML('에어크리너', c.a ? c.a : '부품번호 미확인', '', abI, 'air', unknownAir, false);
+    } else {
+      html += rowHTML('에어크리너', '교환 안 함', '', 0, 'air', false, true);
+    }
+    document.getElementById('rows').innerHTML=html;
+
+    document.getElementById('sub').textContent = fmt(disp);
+    document.getElementById('subnote').textContent = '별도 '+fmt(base)+'원 + 부가세 '+fmt(vat)+'원';
+    document.getElementById('labor').textContent = fmt(labor);
+    var t=document.getElementById('total');
+    var old=t.getAttribute('data-v');
+    t.innerHTML = fmt(total)+'<span class="unit">원</span>';
+    if(old!==String(total)){ t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); t.setAttribute('data-v',String(total)); }
+
+    var w=document.getElementById('warn'); var msgs=[];
+    if(!S.fuel) msgs.push('연료를 고르지 않아 엔진오일이 빠져 있습니다');
+    if(unknownFilter) msgs.push('오일필터 가격이 없습니다');
+    if(unknownAir) msgs.push('에어크리너 가격이 없습니다');
+    if(msgs.length){ w.textContent='⚠ '+msgs.join(' · ')+' — 숫자를 눌러 넣으면 합계에 들어갑니다.'; w.classList.add('on'); }
+    else w.classList.remove('on');
+
+    document.getElementById('rdate').textContent = new Date().toLocaleDateString('ko-KR',{month:'2-digit',day:'2-digit'}).replace(/\.$/,'');
+    if(oilOk) drawOilCalc();
+  }
+
+  document.getElementById('change').onclick=function(){
+    sheet.classList.remove('on');
+    document.getElementById('pick').style.display='';
+    q.value=''; mode='chips'; runSearch(); renderChips(); window.scrollTo({top:0,behavior:'smooth'});
+    S.car=null; S.oil=null; S.fuel='';
+  };
+
+  renderChips();
+  var last=get('eo:car','');
+  if(last && CAR_KEY[last]) selectCar(CAR_KEY[last]);
+})();
+</script>
+</body>
+</html>
