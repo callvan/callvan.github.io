@@ -556,6 +556,9 @@
   function runSearch(resetPage){
     var v = q.value.trim();
     document.getElementById('clear').classList.toggle('on', !!v);
+    /* 검색 중에는 자주 찾는 차종 칸을 접어 결과가 입력칸 바로 아래에 오게 한다 */
+    chips.style.display = v ? 'none' : '';
+    chiplabel.style.display = v ? 'none' : '';
     if(resetPage!==false) shown = PAGE;
     if(!v){
       list.classList.remove('on'); list.innerHTML=''; listhead.classList.remove('on');
