@@ -946,7 +946,8 @@
       <p class="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
         거가대교 통과비 포함 · 차량 1대 기준입니다. <strong>먼 지역(장승포·일운·지세포·하청·장목)은 10,000원이 추가</strong>되고,
         고현·옥포·아주·능포·덕포·상동·문동·사등·둔덕·연초 등 그 밖 지역은 추가 없이 같은 기준입니다.<br />
-        <strong>경유지 한 곳당 5,000원</strong>이 추가되며, 3곳을 넘거나 요금표에 없는 동네는 전화로 확인해 드립니다.
+        <strong>경유지 한 곳당 5,000원</strong>이 추가되며, 3곳을 넘거나 요금표에 없는 동네는 전화로 확인해 드립니다.<br />
+        카드 결제 시 부가세 10%가 별도로 붙고, 현금은 표시 금액 그대로입니다.
       </p>
 
       <div class="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
@@ -1388,6 +1389,8 @@
         // 경유지 한 곳당 추가 (확정)
         waypointFee: 5000,
         waypointMax: 3,
+        // 카드 결제 시 부가세 10% 별도, 현금은 표시 금액 그대로 (확정)
+        vatRate: 0.1,
         // zoneId → 추가금. 여기에 없는 지역(고현·옥포·아주·능포·덕포·상동·문동·사등·둔덕·연초)은 0원.
         zones: {
           jangseungpo: 10000,
@@ -1468,7 +1471,7 @@
     
       var BILLING = '일반과세자(사업자등록번호 116-09-12478) 정식 허가 영업용 업체입니다.' +
         '<br>차량 내 무선 카드단말기로 법인카드·개인 신용카드 현장 결제가 되고, 전자세금계산서(이메일 발행)·사업자 지출증빙 현금영수증·거래명세서를 모두 발급해 드립니다.' +
-        '<br>예약하실 때 "카드결제 예정"이나 세금계산서 필요 여부를 말씀해 주세요. (세금계산서 발행 시 부가세 별도)';
+        '<br>예약하실 때 "카드결제 예정"이나 세금계산서 필요 여부를 말씀해 주세요. 카드 결제 시 부가세 10%가 별도로 붙고, 현금은 표시 금액 그대로입니다.';
     
       var VEHICLE = '2026년 11월 출고 신형 스타리아 7인승 특장 롱바디입니다. 정식 영업용 차량번호는 경91자 1577입니다.' +
         '<br>VIP 브라운 리무진 시트와 방음·방진, 요트 바닥재 시공으로 임원 출장·바이어 의전에도 쓰고, 확장형 트렁크에 대형 캐리어 10개 이상을 싣습니다.';
@@ -1582,17 +1585,21 @@
         return '<strong>' + r.label + ' ' + won(r.price) + '원</strong>';
       }
     
-      function quote(zoneLabel, zone, n, wp) {
+      function quote(zoneLabel, zone, n, wp, card) {
         var r = rateFor(n);
         var extra = GJC_RATES.zones[zone.id] || 0;
         var wpFee = (wp || 0) * GJC_RATES.waypointFee;
         var total = r.price + extra + wpFee;
+        var cardTotal = Math.round(total * (1 + GJC_RATES.vatRate));
         var parts = ['기본 ' + won(r.price) + '원'];
         if (extra) parts.push('먼 지역 ' + won(extra) + '원');
         if (wpFee) parts.push('경유지 ' + wp + '곳 ' + won(wpFee) + '원');
         return '<strong>' + zoneLabel + '에서 김해공항까지 ' + r.label + '이면 ' + won(total) + '원입니다.</strong>' +
           '<br>' + parts.join(' + ') + ' · 차량 1대 기준, 거가대교 통과비·주유비 포함입니다.' +
           (extra || wpFee ? '<br>세부 위치·경유지에 따라 달라질 수 있어 전화로 확정해 드립니다.' : '') +
+          (card
+            ? '<br>카드 결제 시 부가세 10% 포함 <strong>총 ' + won(cardTotal) + '원</strong>입니다. 현금은 ' + won(total) + '원 그대로입니다.'
+            : '<br>카드 결제 시 부가세 10% 별도, 현금은 표시 금액 그대로입니다.') +
           '<br>예상 소요는 ' + zone.min + '입니다. (교통량·시간대에 따라 달라지는 예상치)' +
           '<br><br>예약하시겠어요? 아래 전화나 예약 버튼으로 출발 날짜·시간을 알려주시면 확정해 드립니다.';
       }
@@ -1723,8 +1730,10 @@
           }
         }
     
-        // 지역과 인원이 모두 있으면 경유지 확인 뒤 금액 안내
-        if (zone && people && state.waypoints == null) {
+        var wantsCard = has(t, ['카드', 'card', '체크카드', '신용카드']);
+    
+        // 지역과 인원이 모두 있으면 경유지 확인 뒤 금액 안내 (카드 문의는 바로 금액)
+        if (zone && people && state.waypoints == null && !wantsCard) {
           state.step = 'waypoint';
           state.people = people;
           return done('ask-waypoint',
@@ -1738,7 +1747,7 @@
           var wp = state.waypoints || 0;
           state.waypoints = null;
           state.people = 0;
-          return done('quote-' + zone.id, quote(state.zoneLabel || zone.name, zone, quoteN, wp), quoteActs(lang));
+          return done('quote-' + zone.id, quote(state.zoneLabel || zone.name, zone, quoteN, wp, wantsCard), quoteActs(lang));
         }
     
         // 지역만 있으면 인원·짐 묻기
