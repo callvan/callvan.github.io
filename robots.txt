@@ -52,7 +52,7 @@ User-agent: anthropic-ai
 Allow: /
 
 # Microsoft Bing · Copilot
-User-agent: Bingbot
+User-agent: bingbot
 Allow: /
 
 # Apple

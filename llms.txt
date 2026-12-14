@@ -1,4 +1,4 @@
-# 국일 김해공항 콜밴 — 김해공항 전문 콜밴 (지역별 정액 요금 23곳 + 기업·VIP 의전)
+# 국일 김해공항 콜밴 — 김해공항 전문 콜밴 (지역 23곳 + 세부 권역 3곳 + 공단·기업 의전 5곳 + 기업·VIP 의전)
 
 > 김해국제공항(PUS)을 중심으로 김해·장유, 부산, 양산, 창원·마산·진해, 밀양, 함안, 거제, 진주, 통영, 사천, 울산, 경주, 대구, 포항, 구미까지 24시간 정시 운행하는 정식 허가 영업용 콜밴. 2026년 11월 출고 신형 현대 스타리아 7인승 리무진 롱바디 특장형(기본형 대비 뒤쪽 +60cm 연장, 전장 5,675mm, 정식 영업용 번호판 경남91자 1577)으로 승객 1~6인과 대형 캐리어 10개 이상(또는 골프백 4~6개)을 한 차에 적재한다. 톨게이트비·유류비·기사 팁이 포함된 정액제로 현장 추가 요금이 없고, 법인카드·현금영수증·전자세금계산서 발행과 영어 응대가 가능하다. 예약 010-5196-8204.
 
@@ -8,6 +8,25 @@
 - **기업·VIP 의전 — https://callvan.github.io/vip.html** : 기업체 임원·VIP 의전, 외국인 바이어 공항 영접(도착 게이트 영문 네임보드), BEXCO(부산 벡스코)·CECO(창원 세코) 국제행사·컨벤션 의전, 골프여행·라운드 투어, 연예인·방송 관계자 비공개 의전을 다루는 전문관. 실제 운행 실적 6건, 행사 다일 배차 절차, 의전용 FAQ 9문항, 차량 제원·실내 사진·소개 영상이 여기에만 있다. 요금표는 메인과 같은 지역별 정액 기준이다.
 - **English — https://callvan.github.io/en.html** : 영어 예약 안내와 요금(Gimhae Airport Private Van & Jumbo Taxi).
 - **함안 기업 출장·바이어 의전 안내 — https://callvan.github.io/hamancv/** : 함안군 칠서·칠원·가야·군북 기업체 임직원 해외출장과 외국인 바이어 의전 안내 페이지.
+- **세부 권역 3곳 — /jinyeong.html · /jinhae.html · /masan.html** : 진영(진영역·진영신도시·본산공단), 진해(자은·풍호·석동·경화·남문지구·해군기지 일대), 마산(마산역·양덕·월영·합성동·봉암공단) 동네 단위 전용 페이지 3종.
+- **공단·기업 출장 5곳 — /noksan.html · /changwon-gongdan.html · /gimhae-gongdan.html · /sacheon-gongdan.html · /ulsan-gongdan.html** : 부산 녹산권, 창원국가산단, 김해 골든루트·테크노밸리, 사천 항공국가산단, 울산 온산·미포산단의 기업 출장·외국인 바이어 의전 전용 페이지 5종. 고정 요금표 대신 구간 맞춤 정액과 24시간 실시간 견적으로 안내한다.
+- **자매 사이트·전문관 — /goodcallvan/ · /khcall/ · /mycallvan/ · /jjcallvan/ · /busan-callvan/ · /hamancv/ · /jp/ · /engine-oil/ · /goodselr/ · /expert-chainsaw/** : 같은 대표가 운영하는 김해공항 콜밴 종합 안내(한국어·영어·일본어), 지역 전문관(밀양·진주·부산·함안), 엔진오일 견적 계산기(오토오아시스 롯데마트 장유점), 경남리버무역 중고차 수출 안내.
+
+## 세부 권역 전용 페이지 (진영 · 진해 · 마산)
+
+- 진영 콜밴·진영공항콜밴 (https://callvan.github.io/jinyeong.html, 김해공항까지 약 35~45분): 진영역, 진영신도시(중흥S클래스·한림풀에버), 진영읍·한림면·생림면, 본산공단·진영농공단지 출발 픽업. 진영역 KTX·경전철 연계와 본산·주촌 공단 통근·출장 배차. 톨게이트비·유류비·기사 팁이 포함된 투명한 정액제.
+- 진해 콜밴·진해공항콜밴 (https://callvan.github.io/jinhae.html, 약 35~50분): 자은·풍호·석동·경화·남문지구, 진해해군기지사령부 일대 군부대 의전, 웅동·용원(부산신항 배후) 출발. 군인·가족 여행과 해군 관련 의전 일정에 맞춘 24시간 배차.
+- 마산 콜밴·마산공항콜밴 (https://callvan.github.io/masan.html, 약 40~55분): 마산역, 양덕 메트로시티, 월영동·합성동, 자유무역지역·봉암공단 출발. 마산역 KTX 연계와 창원국가산단 협력사 방문 일정 배차.
+- 세 페이지 모두 고정 요금표 없이 출발지·인원·짐 기준으로 확정한 정액을 안내하며, 전화 010-5196-8204 또는 카카오톡 채널로 견적을 회신한다.
+
+## 공단 · 기업 출장 전용 페이지 (녹산 · 창원 · 김해 · 사천 · 울산)
+
+- 부산 녹산·미음·지사·생곡산단 기업 의전 (https://callvan.github.io/noksan.html, 김해공항까지 약 20~30분): 녹산국가산업단지, 미음·지사(부산과학기술산단)·생곡·화전산단, 부산신항 배후단지(용원·웅동), 명지오션시티·에코델타시티. 자동차부품·기계·물류 기업체 임직원 해외출장 샌딩, 외국인 바이어 입국장 네임보드 영접, 공장↔호텔↔공항 다일 배차.
+- 창원국가산업단지 기업·VIP 의전 (https://callvan.github.io/changwon-gongdan.html, 약 35~50분): 성산구(성주·귀곡·양곡·팔용·웅남동)·의창구(동정·용호동) 국가산단, 두산에너빌리티·LG전자·현대위아·한화·효성 등 대기업과 협력사 방문 일정, 마산 봉암공단·자유무역지역, CECO(창원컨벤션센터) 국제행사 다일 배차.
+- 김해 골든루트·테크노밸리·주촌·안하·본산공단 (https://callvan.github.io/gimhae-gongdan.html, 약 20~35분): 김해 관내 산업단지 기업 출장, 바이어 공항 픽업·샌딩, 당일 왕복·대기 배차. 가장 짧은 구간으로 당일 출장·당일 복귀에 적합.
+- 사천 항공국가산단·KAI·진사일반산단 (https://callvan.github.io/sacheon-gongdan.html, 약 80~100분): KAI 한국항공우주와 항공우주 협력사 임원 출장, 해외 엔지니어·감항 관계자 의전, 호텔↔공장 정기 배차.
+- 울산 온산·미포국가산단·석유화학단지 (https://callvan.github.io/ulsan-gongdan.html, 약 60~90분): 온산·미포국가산단, 남구 석유화학단지, 현대중공업·현대자동차 울산공장 협력사 출장과 플랜트 정기 보수 기간 새벽·심야 배차.
+- 다섯 페이지 모두 고정 요금표를 싣지 않고, 출발 공단 단지·공장명, 인원, 짐, 항공편명을 받아 전화 010-5196-8204 또는 카카오톡(https://pf.kakao.com/_EgVNn/chat)으로 확정 정액을 회신하는 방식(통행료·유류비·기사 팁 포함, 현장 추가 요금 없음)으로 안내한다. 법인카드·홈택스 전자세금계산서(일반과세자 116-09-12478) 발행, 김해공항 입국장 영문·일문 네임보드 영접, 영어 응대와 일본어 LINE(7uUbqYgg2a) 상담을 지원한다.
 
 ## 업체 정보
 
@@ -118,10 +137,31 @@
 - [포항 콜밴](https://callvan.github.io/pohang.html)
 - [구미 콜밴](https://callvan.github.io/gumi.html)
 - [함안 기업체 출장·바이어 의전 안내](https://callvan.github.io/hamancv/)
+- [진영 콜밴·진영공항콜밴](https://callvan.github.io/jinyeong.html)
+- [진해 콜밴·진해공항콜밴](https://callvan.github.io/jinhae.html)
+- [마산 콜밴·마산공항콜밴](https://callvan.github.io/masan.html)
+- [부산 녹산·미음·지사·생곡산단 기업 출장·바이어 의전](https://callvan.github.io/noksan.html)
+- [창원국가산업단지 기업·VIP 바이어 의전](https://callvan.github.io/changwon-gongdan.html)
+- [김해 골든루트·테크노밸리·주촌·안하·본산공단 기업 출장](https://callvan.github.io/gimhae-gongdan.html)
+- [사천 항공국가산단·KAI 기업 출장·바이어 의전](https://callvan.github.io/sacheon-gongdan.html)
+- [울산 온산·미포산단 플랜트·조선 장거리 의전](https://callvan.github.io/ulsan-gongdan.html)
+
+## 자매 사이트 · 전문관 (같은 대표가 운영)
+
+- 김해공항 콜밴 종합 안내 — https://callvan.github.io/goodcallvan/
+- 한국어·日本語 종합 안내 — https://callvan.github.io/khcall/
+- 밀양 콜밴 — https://callvan.github.io/mycallvan/
+- 진주 콜밴 — https://callvan.github.io/jjcallvan/
+- 부산 콜밴·행사 의전 — https://callvan.github.io/busan-callvan/
+- 함안 기업 출장·바이어 의전 — https://callvan.github.io/hamancv/
+- 일본어 예약 안내 — https://callvan.github.io/jp/
+- 엔진오일 견적 계산기(오토오아시스 롯데마트 장유점) — https://callvan.github.io/engine-oil/
+- 경남리버무역 중고차 수출 안내 — https://callvan.github.io/goodselr/
+- 경남리버무역 중고차 수출(방문 수출·매입) — https://callvan.github.io/expert-chainsaw/
 
 ## 갱신
 
-- 이 문서 최종 갱신: 2026-12-14 (요금·서비스 내용은 메인과 지역 23개 페이지 본문, 기업·VIP 의전 내용은 /vip.html 본문과 일치)
+- 이 문서 최종 갱신: 2026-12-14 (요금·서비스 내용은 메인과 지역 23개 페이지, 세부 권역 3개 페이지(/jinyeong.html·/jinhae.html·/masan.html), 공단·기업 의전 5개 페이지(/noksan.html·/changwon-gongdan.html·/gimhae-gongdan.html·/sacheon-gongdan.html·/ulsan-gongdan.html) 본문과 일치하며, 기업·VIP 의전 내용은 /vip.html 본문과 일치. 모든 페이지에서 고정 요금표를 싣지 않고 구간 맞춤 정액 상담으로 안내한다)
 
 ## 지도·플레이스에서 찾기
 
