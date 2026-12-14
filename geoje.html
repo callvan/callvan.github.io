@@ -1334,6 +1334,10 @@
       var A_KAKAO = { label: '카카오톡 상담', href: 'https://pf.kakao.com/_EgVNn', kind: 'kakao' };
       var A_LINE = { label: 'LINE 상담', href: 'https://line.me/ti/p/7uUbqYgg2a', kind: 'line' };
 
+      function actsFor(lang) {
+        return lang === 'ja' ? [A_CALL, A_LINE, A_KAKAO] : [A_CALL, A_KAKAO];
+      }
+
       var ZONES = [
         { id: 'gohyeon', name: '고현동·장평동·수월동', min: '60~70분',
           pickup: '고현시외버스터미널, 장평 아파트 단지, 수월 상가',
@@ -1440,7 +1444,7 @@
         var lang = detectLang(String(raw == null ? '' : raw));
         var out;
 
-        if (!t) return { intent: 'empty', html: GREETING, actions: [A_CALL, A_KAKAO] };
+        if (!t) return { intent: 'empty', html: GREETING, actions: actsFor(lang) };
 
         // 1) 인사만
         if (t.length <= 12 && /^(안녕|하이|반가|hello|hi\b|こんにちは|はじめまして)/.test(t)) {
@@ -1454,7 +1458,7 @@
             '<br>• 옥포동·능포동·덕포동 → 공항까지 예상 70~80분' +
             '<br>(교통량·시간대에 따라 달라지는 예상치입니다.)' +
             '<br>조선소 정문까지 직접 들어가 모시고, 요금은 공항 편도 <strong>차량 1대 정액 150,000원~</strong>입니다. 출장 증빙(세금계산서·법인카드)도 가능합니다.';
-          return { intent: 'zone-hanwha', html: out + langNote(lang), actions: [A_CALL, A_KAKAO], lang: lang };
+          return { intent: 'zone-hanwha', html: out + langNote(lang), actions: actsFor(lang), lang: lang };
         }
 
         // 3) 지역
@@ -1467,11 +1471,11 @@
                 return {
                   intent: 'zone-ktx-' + z.id,
                   html: KTX + '<br><br><strong>' + z.name + '</strong>에서도 픽업하며, 같은 차로 공항까지는 예상 ' + z.min + '입니다. (교통량·시간대에 따라 달라지는 예상치)' + langNote(lang),
-                  actions: [A_CALL, A_KAKAO],
+                  actions: actsFor(lang),
                   lang: lang
                 };
               }
-              return { intent: 'zone-' + z.id, html: zoneHtml(z) + langNote(lang), actions: [A_CALL, A_KAKAO], lang: lang };
+              return { intent: 'zone-' + z.id, html: zoneHtml(z) + langNote(lang), actions: actsFor(lang), lang: lang };
             }
           }
         }
@@ -1532,7 +1536,7 @@
         }
 
         if (out) {
-          return { intent: 'answered', html: out + langNote(lang), actions: [A_CALL, A_KAKAO], lang: lang };
+          return { intent: 'answered', html: out + langNote(lang), actions: actsFor(lang), lang: lang };
         }
 
         var acts = [A_CALL, A_KAKAO];
