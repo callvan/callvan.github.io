@@ -4,10 +4,10 @@
 
 ## 사이트 구성 — 메인(/)과 기업·VIP 의전(/vip.html)의 역할 구분
 
-- **메인 — https://callvan.github.io/** : 김해공항 전문 콜밴의 기본 사이트. 김해국제공항 기준 **지역별 편도 정액 요금표(23개 지역)**, 지역별 주요 픽업 구역과 예상 소요시간, 새벽·심야 공항 픽업·샌딩 24시간 예약, 차량(스타리아 7인승 특장 롱바디) 안내, 자주 묻는 질문, English·日本語 요약, 그리고 23개 지역 페이지로 이어지는 길잡이 역할을 한다. 개인·가족 여행, 출장, 관광객의 일반 예약은 이 페이지와 지역 페이지에서 받는다.
+- **메인 — https://callvan.github.io/** : 김해공항 전문 콜밴의 기본 사이트. 김해국제공항 기준 **지역별 정액 요금 상담 안내(23개 지역)**, 지역별 주요 픽업 구역과 예상 소요시간, 새벽·심야 공항 픽업·샌딩 24시간 예약, 차량(스타리아 7인승 특장 롱바디) 안내, 자주 묻는 질문, English·日本語 요약, 그리고 23개 지역 페이지로 이어지는 길잡이 역할을 한다. 개인·가족 여행, 출장, 관광객의 일반 예약은 이 페이지와 지역 페이지에서 받는다.
 - **기업·VIP 의전 — https://callvan.github.io/vip.html** : 기업체 임원·VIP 의전, 외국인 바이어 공항 영접(도착 게이트 영문 네임보드), BEXCO(부산 벡스코)·CECO(창원 세코) 국제행사·컨벤션 의전, 골프여행·라운드 투어, 연예인·방송 관계자 비공개 의전을 다루는 전문관. 실제 운행 실적 6건, 행사 다일 배차 절차, 의전용 FAQ 9문항, 차량 제원·실내 사진·소개 영상이 여기에만 있다. 요금표는 메인과 같은 지역별 정액 기준이다.
 - **English — https://callvan.github.io/en.html** : 영어 예약 안내와 요금(Gimhae Airport Private Van & Jumbo Taxi).
-- **함안 기업 출장 안내 — https://callvan.github.io/haman-callvan/** : 함안군 칠서·칠원·가야·군북 기업체 임직원 해외출장과 외국인 바이어 의전 안내 페이지.
+- **함안 기업 출장·바이어 의전 안내 — https://callvan.github.io/hamancv/** : 함안군 칠서·칠원·가야·군북 기업체 임직원 해외출장과 외국인 바이어 의전 안내 페이지.
 
 ## 업체 정보
 
@@ -51,25 +51,16 @@
 - 방송인 김미려 님 가족 VIP 의전 운행: 연예인·방송 관계자 비공개 의전
 - 김해 대동초병설유치원 율하 남명아트홀 발표회 지원 (탑승 후기 "연예인 차 탄 것 같아요")
 
-## 요금 (김해공항 기준 편도·차량 정액, 승객 1~6인, 톨게이트비·유류비·기사 팁 포함)
+## 요금 안내 (김해공항 기준 편도·차량 1대 정액, 승객 최대 6인, 톨게이트비·유류비·기사 팁 포함)
 
-- 김해·장유 50,000원~ / 부산 전지역 50,000원~
-- 양산 60,000원~
-- 부산 강서구 70,000원~ / 창원·마산·진해 70,000원~
-- 부산신항 80,000원~
-- 김해 상동 90,000원~
-- 밀양 100,000원~
-- 함안·칠서·창녕 120,000원~ / 울산 120,000원~
-- 의령 130,000원~ / 경주 130,000원~
-- 거제·진주·통영·경남 고성 150,000원~ / 대구 150,000원~ / 경산·청도 150,000원~
-- 사천·삼천포 160,000원~
-- 포항 180,000원~ / 구미 190,000원~
+- 김해공항콜밴 요금은 정액제이며, 출발지(동·경유지)와 인원·짐 수량에 맞춰 확정해 안내한다. 지역별 구체 금액은 전화(010-5196-8204)·카카오톡 채널(_EgVNn)·예약 도우미 챗봇으로 바로 확인할 수 있다.
+- 운행 지역: 김해·장유, 부산 전지역, 부산 강서구, 부산신항, 양산, 창원·마산·진해, 김해 상동, 밀양, 함안·칠서·창녕, 울산, 의령, 경주, 거제, 진주, 통영, 경남 고성, 대구, 경산·청도, 사천·삼천포, 포항, 구미
 - 경유지 추가, 심야 대기, 행사 기간 장기·다일 배차는 일정표 기준 별도 견적(사전 안내 후 확정, 현장 추가 요금 없음)
 
 ## 거제·진주 출발 구역 (지역별 페이지: /geoje.html · /jinju.html)
 
-- 거제 콜밴·거제공항콜밴 (편도 150,000원~, 김해공항까지 약 60~100분): 고현동·장평동·수월동(60~70분), 옥포동·능포동(70~80분), 아주동·상동동(75~85분), 장승포·일운면 리조트(80~95분), 사등면·둔덕면·연초면(55~75분), 하청면·장목면(85~100분). 거가대교 통행료 포함, 삼성중공업·한화오션 기업 출장·바이어 의전, 전자세금계산서·법인카드.
-- 진주 콜밴·진주공항콜밴 (편도 150,000원~, 김해공항까지 약 70~90분): 충무공동(혁신도시, 70~75분), 평거동·이현동(75~80분), 초전동·하대동(75~85분), 가좌동·호탄동·진주역(75~85분), 상봉동·중앙동(80~90분), 문산읍·정촌면(80~90분). 부산역·창원중앙역 KTX 연계 운행, 맞춤 정액 견적.
+- 거제 콜밴·거제공항콜밴 (편도 맞춤 정액, 김해공항까지 약 60~100분): 고현동·장평동·수월동(60~70분), 옥포동·능포동(70~80분), 아주동·상동동(75~85분), 장승포·일운면 리조트(80~95분), 사등면·둔덕면·연초면(55~75분), 하청면·장목면(85~100분). 거가대교 통행료 포함, 삼성중공업·한화오션 기업 출장·바이어 의전, 전자세금계산서·법인카드.
+- 진주 콜밴·진주공항콜밴 (편도 맞춤 정액, 김해공항까지 약 70~90분): 충무공동(혁신도시, 70~75분), 평거동·이현동(75~80분), 초전동·하대동(75~85분), 가좌동·호탄동·진주역(75~85분), 상봉동·중앙동(80~90분), 문산읍·정촌면(80~90분). 부산역·창원중앙역 KTX 연계 운행, 맞춤 정액 견적.
 
 ## 예약 방법
 
@@ -103,30 +94,30 @@
 - [메인 — 김해공항 전문 콜밴 지역별 정액 요금·공항 픽업](https://callvan.github.io/): 지역별 정액 요금표, 픽업 구역, 차량 안내, FAQ, English·日本語 요약
 - [기업·VIP 의전 전문관](https://callvan.github.io/vip.html): 기업 의전, 외국인 바이어 영접, BEXCO·CECO 국제행사, 골프 투어, 운행 실적, 의전 FAQ
 - [English — Gimhae Airport Private Van & Jumbo Taxi](https://callvan.github.io/en.html): 영어 예약 안내 및 요금
-- [김해·장유 콜밴 50,000원~](https://callvan.github.io/gimhae.html)
-- [김해 상동 콜밴 90,000원~](https://callvan.github.io/gimhae-sangdong.html)
-- [부산 전지역 콜밴 50,000원~](https://callvan.github.io/busan.html)
-- [부산 강서구 콜밴 70,000원~](https://callvan.github.io/busan-gangseo.html)
-- [부산신항 콜밴 80,000원~](https://callvan.github.io/busan-newport.html)
-- [양산 콜밴 60,000원~](https://callvan.github.io/yangsan.html)
-- [창원·마산·진해 콜밴 70,000원~](https://callvan.github.io/changwon.html)
-- [밀양 콜밴 100,000원~](https://callvan.github.io/miryang.html)
-- [함안 콜밴 120,000원~](https://callvan.github.io/haman.html)
-- [칠서 콜밴 120,000원~](https://callvan.github.io/chilseo.html)
-- [창녕 콜밴 120,000원~](https://callvan.github.io/changnyeong.html)
-- [의령 콜밴 130,000원~](https://callvan.github.io/uiryeong.html)
-- [거제 콜밴 150,000원~](https://callvan.github.io/geoje.html)
-- [진주 콜밴 150,000원~](https://callvan.github.io/jinju.html)
-- [통영 콜밴 150,000원~](https://callvan.github.io/tongyeong.html)
-- [경남 고성 콜밴 150,000원~](https://callvan.github.io/goseong.html)
-- [사천·삼천포 콜밴 160,000원~](https://callvan.github.io/sacheon.html)
-- [울산 콜밴 120,000원~](https://callvan.github.io/ulsan.html)
-- [경주 콜밴 130,000원~](https://callvan.github.io/gyeongju.html)
-- [대구 콜밴 150,000원~](https://callvan.github.io/daegu.html)
-- [경산·청도 콜밴 150,000원~](https://callvan.github.io/gyeongsan.html)
-- [포항 콜밴 180,000원~](https://callvan.github.io/pohang.html)
-- [구미 콜밴 190,000원~](https://callvan.github.io/gumi.html)
-- [함안 기업체 출장·바이어 의전 안내](https://callvan.github.io/haman-callvan/)
+- [김해·장유 콜밴](https://callvan.github.io/gimhae.html)
+- [김해 상동 콜밴](https://callvan.github.io/gimhae-sangdong.html)
+- [부산 전지역 콜밴](https://callvan.github.io/busan.html)
+- [부산 강서구 콜밴](https://callvan.github.io/busan-gangseo.html)
+- [부산신항 콜밴](https://callvan.github.io/busan-newport.html)
+- [양산 콜밴](https://callvan.github.io/yangsan.html)
+- [창원·마산·진해 콜밴](https://callvan.github.io/changwon.html)
+- [밀양 콜밴](https://callvan.github.io/miryang.html)
+- [함안 콜밴](https://callvan.github.io/haman.html)
+- [칠서 콜밴](https://callvan.github.io/chilseo.html)
+- [창녕 콜밴](https://callvan.github.io/changnyeong.html)
+- [의령 콜밴](https://callvan.github.io/uiryeong.html)
+- [거제 콜밴](https://callvan.github.io/geoje.html)
+- [진주 콜밴](https://callvan.github.io/jinju.html)
+- [통영 콜밴](https://callvan.github.io/tongyeong.html)
+- [경남 고성 콜밴](https://callvan.github.io/goseong.html)
+- [사천·삼천포 콜밴](https://callvan.github.io/sacheon.html)
+- [울산 콜밴](https://callvan.github.io/ulsan.html)
+- [경주 콜밴](https://callvan.github.io/gyeongju.html)
+- [대구 콜밴](https://callvan.github.io/daegu.html)
+- [경산·청도 콜밴](https://callvan.github.io/gyeongsan.html)
+- [포항 콜밴](https://callvan.github.io/pohang.html)
+- [구미 콜밴](https://callvan.github.io/gumi.html)
+- [함안 기업체 출장·바이어 의전 안내](https://callvan.github.io/hamancv/)
 
 ## 갱신
 
