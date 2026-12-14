@@ -194,6 +194,153 @@
       transform: rotate(180deg);
     }
   </style>
+
+  <style id="gjc-widget-style">
+/* ── 거제 예약 도우미 (정적 페이지용 · 외부 라이브러리/폰트 요청 없음) ── */
+.gjc, .gjc * { box-sizing: border-box; }
+.gjc {
+  --gjc-navy: #0B1526;
+  --gjc-navy2: #13233B;
+  --gjc-ocean: #0369A1;
+  --gjc-ocean-soft: #F0F9FF;
+  --gjc-line: #E2E8F0;
+  --gjc-ink: #0F172A;
+  --gjc-sub: #475569;
+  font-family: inherit;
+}
+.gjc button, .gjc input { font-family: inherit; }
+
+.gjc-launcher {
+  position: fixed; right: 20px; bottom: 20px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 9px;
+  min-height: 52px; padding: 0 18px 0 15px;
+  border: 0; border-radius: 999px;
+  background: var(--gjc-navy); color: #fff;
+  font-size: 15px; font-weight: 800; letter-spacing: -0.01em;
+  box-shadow: 0 10px 26px rgba(11,21,38,.28);
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.gjc-launcher:hover { background: var(--gjc-navy2); transform: translateY(-1px); box-shadow: 0 14px 30px rgba(11,21,38,.32); }
+.gjc-launcher:focus-visible { outline: 3px solid #7DD3FC; outline-offset: 2px; }
+.gjc-launcher svg { width: 22px; height: 22px; display: block; }
+.gjc-launcher .gjc-live { width: 8px; height: 8px; border-radius: 50%; background: #34D399; box-shadow: 0 0 0 3px rgba(52,211,153,.22); }
+.gjc.is-open .gjc-launcher { display: none; }
+
+.gjc-panel {
+  position: fixed; right: 20px; bottom: 20px; z-index: 61;
+  display: flex; flex-direction: column;
+  width: 372px; max-width: calc(100vw - 24px);
+  height: min(600px, calc(100vh - 40px));
+  background: #fff; border: 1px solid var(--gjc-line); border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(11,21,38,.28);
+  overflow: hidden;
+  animation: gjcIn .2s ease-out;
+}
+.gjc-panel[hidden] { display: none; }
+@keyframes gjcIn { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+
+.gjc-head {
+  flex: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  padding: 14px 14px 13px 16px; background: var(--gjc-navy); color: #fff;
+}
+.gjc-title { font-size: 15px; font-weight: 800; line-height: 1.3; }
+.gjc-sub { margin: 3px 0 0; font-size: 11.5px; font-weight: 500; color: #CBD5E1; line-height: 1.45; }
+.gjc-close {
+  flex: 0 0 auto; width: 34px; height: 34px; display: grid; place-items: center;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 10px; background: rgba(255,255,255,.06);
+  color: #fff; cursor: pointer;
+}
+.gjc-close:hover { background: rgba(255,255,255,.16); }
+.gjc-close:focus-visible { outline: 3px solid #7DD3FC; outline-offset: 1px; }
+.gjc-close svg { width: 17px; height: 17px; }
+
+.gjc-log {
+  flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 14px; background: #F8FAFC;
+  -webkit-overflow-scrolling: touch;
+}
+.gjc-msg {
+  max-width: 89%; padding: 11px 13px; border-radius: 14px;
+  font-size: 13.5px; line-height: 1.62; word-break: keep-all; overflow-wrap: anywhere;
+}
+.gjc-bot { align-self: flex-start; background: #fff; border: 1px solid var(--gjc-line); border-top-left-radius: 5px; color: var(--gjc-ink); }
+.gjc-user { align-self: flex-end; background: var(--gjc-ocean); border-top-right-radius: 5px; color: #fff; }
+.gjc-bot strong { color: var(--gjc-navy); font-weight: 800; }
+.gjc-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.gjc-act {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 40px; padding: 0 13px; border-radius: 999px;
+  border: 1px solid rgba(3,105,161,.28); background: var(--gjc-ocean-soft); color: var(--gjc-ocean);
+  font-size: 12.5px; font-weight: 800; text-decoration: none; line-height: 1.2;
+}
+.gjc-act:hover { text-decoration: none; filter: brightness(.97); }
+.gjc-act--call { background: var(--gjc-navy); border-color: var(--gjc-navy); color: #fff; }
+.gjc-act--kakao { background: #FEE500; border-color: #FEE500; color: #191919; }
+.gjc-act--line { background: #06C755; border-color: #06C755; color: #fff; }
+
+.gjc-typing { display: inline-flex; align-items: center; gap: 4px; padding: 13px; }
+.gjc-typing span { width: 6px; height: 6px; border-radius: 50%; background: #94A3B8; animation: gjcBlink 1.1s infinite ease-in-out; }
+.gjc-typing span:nth-child(2) { animation-delay: .15s; }
+.gjc-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes gjcBlink { 0%, 80%, 100% { opacity: .35; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+
+.gjc-quick { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; background: #fff; border-top: 1px solid var(--gjc-line); }
+.gjc-chip {
+  min-height: 40px; padding: 0 13px; border-radius: 999px;
+  border: 1px solid rgba(3,105,161,.25); background: var(--gjc-ocean-soft); color: var(--gjc-ocean);
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.gjc-chip:hover { background: #E0F2FE; }
+.gjc-chip:focus-visible { outline: 3px solid #7DD3FC; outline-offset: 1px; }
+
+.gjc-form { flex: 0 0 auto; display: flex; gap: 8px; padding: 10px 12px 6px; background: #fff; }
+.gjc-input {
+  flex: 1 1 auto; min-width: 0; height: 46px; padding: 0 13px;
+  border: 1px solid #CBD5E1; border-radius: 12px; background: #fff;
+  font-size: 14px; color: var(--gjc-ink);
+}
+.gjc-input::placeholder { color: #94A3B8; }
+.gjc-input:focus { outline: none; border-color: var(--gjc-ocean); box-shadow: 0 0 0 3px rgba(3,105,161,.12); }
+.gjc-send {
+  flex: 0 0 auto; width: 46px; height: 46px; display: grid; place-items: center;
+  border: 0; border-radius: 12px; background: var(--gjc-navy); color: #fff; cursor: pointer;
+}
+.gjc-send:hover { background: var(--gjc-navy2); }
+.gjc-send:disabled { opacity: .45; cursor: default; }
+.gjc-send svg { width: 19px; height: 19px; }
+
+.gjc-foot { flex: 0 0 auto; display: flex; gap: 8px; padding: 4px 12px 10px; background: #fff; }
+.gjc-foot a {
+  flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; border-radius: 10px; font-size: 12.5px; font-weight: 800; text-decoration: none;
+}
+.gjc-foot-call { background: var(--gjc-navy); color: #fff; }
+.gjc-foot-kakao { background: #FEE500; color: #191919; }
+.gjc-note { flex: 0 0 auto; margin: 0; padding: 0 14px 12px; font-size: 10.5px; line-height: 1.55; color: #64748B; background: #fff; }
+
+.gjc-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 767px) {
+  .gjc-launcher { right: 14px; bottom: 70px; min-height: 52px; }
+  .gjc-panel {
+    left: 0; right: 0; bottom: 56px; width: auto; max-width: none;
+    height: min(72vh, 580px); border-radius: 16px 16px 0 0; border-bottom: 0;
+  }
+  .gjc-chip { min-height: 48px; font-size: 13px; }
+  .gjc-input, .gjc-send { height: 48px; }
+  .gjc-send { width: 48px; }
+  .gjc-foot a, .gjc-act { min-height: 44px; }
+  .gjc-close { width: 40px; height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gjc-panel { animation: none; }
+  .gjc-launcher { transition: none; }
+  .gjc-typing span { animation: none; opacity: .7; }
+}
+  </style>
   <!-- 구조화 데이터: FAQPage (2026-12-11 추가) -->
   <script type="application/ld+json">
 {
@@ -1132,6 +1279,488 @@
       <span>간편 견적</span>
     </a>
   </div>
+
+<!-- 거제 예약 도우미 (정적 페이지에서 동작 · 외부 라이브러리/API 요청 없음) -->
+<div class="gjc" id="gjcRoot">
+  <button type="button" id="gjcLauncher" class="gjc-launcher" aria-label="예약 도우미 대화 열기" aria-expanded="false" aria-controls="gjcPanel">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>예약 도우미</span>
+    <span class="gjc-live" aria-hidden="true"></span>
+  </button>
+
+  <section id="gjcPanel" class="gjc-panel" role="dialog" aria-modal="false" aria-labelledby="gjcTitle" hidden>
+    <div class="gjc-head">
+      <div>
+        <div class="gjc-title" id="gjcTitle">거제콜밴 예약 도우미</div>
+        <p class="gjc-sub" id="gjcSub">자주 묻는 질문은 바로 안내해 드립니다</p>
+      </div>
+      <button type="button" id="gjcClose" class="gjc-close" aria-label="대화 닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="gjc-log" id="gjcLog" role="log" aria-live="polite" aria-label="대화 내용"></div>
+    <div class="gjc-quick" id="gjcQuick" aria-label="자주 묻는 질문 바로 묻기"></div>
+    <form class="gjc-form" id="gjcForm" autocomplete="off">
+      <label class="gjc-sr" for="gjcInput">질문 입력</label>
+      <input class="gjc-input" id="gjcInput" type="text" maxlength="300" placeholder="궁금한 점을 적어 주세요" />
+      <button class="gjc-send" id="gjcSend" type="submit" aria-label="질문 보내기">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      </button>
+    </form>
+    <div class="gjc-foot">
+      <a class="gjc-foot-call" href="tel:010-5196-8204">전화 010-5196-8204</a>
+      <a class="gjc-foot-kakao" href="https://pf.kakao.com/_EgVNn" target="_blank" rel="noopener noreferrer">카카오톡 상담</a>
+    </div>
+    <p class="gjc-note" id="gjcNote">자주 묻는 질문에 정리된 안내만 보여 드리는 도우미입니다. 확정 요금·배차는 24시간 전화로 안내해 드립니다.</p>
+  </section>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+
+    /* ===== 예약 도우미 설정 =====
+       GJCAI_ENDPOINT: AI 응답 서버 주소(선택). 비워 두면 아래 '정해진 답'만 사용합니다.
+       주소를 채우면 먼저 AI에게 묻고, 응답이 없거나 실패하면 자동으로 '정해진 답'으로 대체합니다.
+       계약: POST JSON { message: "질문", history: [{role:"user"|"assistant", content:"..."}] }
+             → 응답 JSON { "reply": "답변" }  (CORS: https://callvan.github.io 허용 필요)
+       예: var GJCAI_ENDPOINT = 'https://geoje-chat.example.workers.dev/'; */
+    var GJCAI_ENDPOINT = '';
+    var GJCAI_TIMEOUT = 9000;
+
+    /* ==GJC-CORE-START== */
+    var GJCA = (function () {
+      var A_CALL = { label: '전화 010-5196-8204', href: 'tel:010-5196-8204', kind: 'call' };
+      var A_KAKAO = { label: '카카오톡 상담', href: 'https://pf.kakao.com/_EgVNn', kind: 'kakao' };
+      var A_LINE = { label: 'LINE 상담', href: 'https://line.me/ti/p/7uUbqYgg2a', kind: 'line' };
+
+      var ZONES = [
+        { id: 'gohyeon', name: '고현동·장평동·수월동', min: '60~70분',
+          pickup: '고현시외버스터미널, 장평 아파트 단지, 수월 상가',
+          keys: ['고현', '장평', '수월', '고현터미널', '고현시외', '고현 터미널', '삼성중공업', 'gohyeon', 'jangpyeong', 'suwol'] },
+        { id: 'okpo', name: '옥포동·능포동·덕포동', min: '70~80분',
+          pickup: '한화오션 옥포조선소 정문, 옥포항',
+          keys: ['옥포', '능포', '덕포', '옥포항', '대우조선', 'okpo', 'neungpo', 'deokpo'] },
+        { id: 'aju', name: '아주동·상동동·문동동', min: '75~85분',
+          pickup: '한화오션 아주조선소, 아주 아파트 단지, 상동 신시가지',
+          keys: ['아주', '상동', '문동', '아주조선', 'aju', 'sangdong', 'mundeong'] },
+        { id: 'jangseungpo', name: '장승포·일운면', min: '80~95분',
+          pickup: '장승포항 여객선터미널, 소노캄 거제, 벨버디어 리조트',
+          keys: ['장승포', '일운', '소노캄', '벨버디어', '한화리조트', '삼성호텔', '장승포항', 'jangseungpo', 'irun', 'sono', 'belvedere'] },
+        { id: 'sadeung', name: '사등면·둔덕면·연초면', min: '55~75분',
+          pickup: '거가대교 진입로 인근, 성포·둔덕 해안권, 연초면 소재지',
+          keys: ['사등', '둔덕', '연초', '성포', '사등면', 'sadeung', 'dungdeok', 'yeoncho'] },
+        { id: 'hacheong', name: '하청면·장목면', min: '85~100분',
+          pickup: '외포항, 하청 소재지, 장목 해안 마을',
+          keys: ['하청', '장목', '외포', 'hacheong', 'jangmok', 'oepo'] }
+      ];
+
+      function has(t, list) {
+        for (var i = 0; i < list.length; i++) { if (t.indexOf(list[i]) >= 0) return true; }
+        return false;
+      }
+
+      function detectLang(s) {
+        if (/[\u3040-\u30ff]/.test(s)) return 'ja';
+        if (!/[\uac00-\ud7a3]/.test(s) && /[a-zA-Z]/.test(s)) return 'en';
+        return 'ko';
+      }
+
+      function zoneHtml(z) {
+        return '<strong>' + z.name + '</strong>에서 김해공항까지 예상 <strong>' + z.min + '</strong>입니다.' +
+          ' (교통량·시간대에 따라 달라지는 예상치입니다.)<br>' +
+          '픽업은 ' + z.pickup + ' 등 원하시는 곳까지 직접 모시러 갑니다.<br>' +
+          '요금은 거제 전 지역 공항 편도 <strong>차량 1대 정액 150,000원~</strong>이고, 거가대교 통행료·주유비·기사 팁이 포함되어 현장 추가 요금은 없습니다.' +
+          '<br>세부 위치나 경유지가 있으면 확정 금액을 전화로 바로 안내해 드립니다.';
+      }
+
+      function langNote(lang) {
+        if (lang === 'ja') return '<br><br>日本語でのご案内は LINE(7uUbqYgg2a) にて承ります。';
+        if (lang === 'en') return '<br><br>For English assistance, call 010-5196-8204 (24 hours).';
+        return '';
+      }
+
+      var GREETING = '안녕하세요. 국일 거제콜밴 예약 도우미입니다.<br>' +
+        '요금·소요 시간·예약 방법처럼 자주 묻는 질문은 바로 안내해 드리고, 확정 견적과 배차는 24시간 전화로 연결해 드립니다.' +
+        '<br><br>아래 버튼을 누르시거나 궁금한 점을 그대로 적어 주세요.';
+
+      var PRICE = '거제 전 지역에서 김해국제공항까지 편도 기준 <strong>차량 1대 정액 150,000원~</strong>입니다.' +
+        '<br>• 1인당이 아니라 차량 1대 기준이라 7명까지 같은 요금입니다.' +
+        '<br>• 거가대교 통행료(톨비)·주유비·기사 팁 포함 — 사전에 확정한 금액 외 현장 추가 요금은 없습니다.' +
+        '<br>• 출발 동·경유지, 부산역·창원중앙역 KTX는 목적지에 따라 맞춤 정액으로 안내드립니다.' +
+        '<br>• 세금계산서 발행 시 부가세는 별도로 안내드립니다.' +
+        '<br>세부 위치를 알려주시면 확정 금액을 전화로 바로 안내해 드립니다.';
+
+      var DURATION = '김해공항까지 예상 소요 시간입니다. (교통량·시간대에 따라 달라지는 예상치)' +
+        '<br>• 고현동·장평동·수월동 60~70분' +
+        '<br>• 옥포동·능포동·덕포동 70~80분' +
+        '<br>• 아주동·상동동·문동동 75~85분' +
+        '<br>• 장승포·일운면 80~95분' +
+        '<br>• 사등면·둔덕면·연초면 55~75분' +
+        '<br>• 하청면·장목면 85~100분' +
+        '<br>요금은 전 구간 차량 1대 정액 <strong>150,000원~</strong>입니다. 출발하실 동·면을 알려주시면 그 지역 기준으로 다시 안내해 드릴게요.';
+
+      var BOOKING = '예약은 세 단계입니다.' +
+        '<br><strong>1) 출발지와 시간</strong> — 전화 010-5196-8204 또는 문자·카카오톡으로 출발 동·아파트, 탑승 인원, 짐 개수, 항공편 시간을 보내주세요.' +
+        '<br><strong>2) 정액 확정</strong> — 거제 전 지역 150,000원~ 기준으로 안내하고, 경유지·세부 위치가 있으면 확정 금액을 미리 알려드립니다. 당일 추가 요금은 없습니다.' +
+        '<br><strong>3) 문 앞 픽업</strong> — 새벽 3시든 밤 11시든 약속한 시간에 집 앞·호텔 로비·조선소 정문에서 출발해 김해공항 여객청사 승차 구역에 내려드립니다.' +
+        '<br>배차를 위해 출발 1~3일 전 예약을 권장하며, 24시간 사전 예약제로 운영합니다.';
+
+      var EARLY = '네, 24시간 100% 사전 예약제로 운영합니다.' +
+        '<br>새벽 3~5시 출국, 늦은 밤·심야 귀국 항공편도 미리 예약하시면 약속한 시간에 집 앞이나 공항 게이트 앞에서 모십니다. 항공편 연착·조기 도착도 확인하며 대기합니다.' +
+        '<br>소노캄·벨버디어 같은 리조트는 로비나 주차장까지 들어가 모시고, 리조트에서 공항까지 80~95분 걸리는 점을 감안해 이른 아침 항공편은 여유 있게 출발 시간을 잡아 드립니다.';
+
+      var KTX = '네, 거제 전 지역에서 부산역 KTX·창원중앙역 KTX까지 운행합니다.' +
+        '<br>기차 출발 시각에 맞춰 역산해 예약하고, 부산역 하차 지점까지 그대로 모셔다 드리며 부산역에서 거제로 오는 역방향 픽업도 가능합니다.' +
+        '<br>KTX 연계는 출발 지역과 목적지에 따라 맞춤 정액으로 안내드리므로 전화로 문의해 주세요. (공항 노선 기준 150,000원~)';
+
+      var CAPACITY = '2026년 11월 출고 신형 스타리아 7인승 특장 롱바디입니다.' +
+        '<br>기사 제외 승객 최대 7명까지 탑승하고, 7명이 모두 타도 대형 캐리어 10개 이상이나 골프백 다수를 싣습니다.' +
+        '<br>골프백 4~6세트와 캐리어를 함께 실어도 좌석이 좁아지지 않으며, 7명을 넘는 일행은 차량 2대 배차나 단체 맞춤 견적으로 안내드립니다.' +
+        '<br>요금은 인원이 늘어도 차량 1대 정액 그대로입니다.';
+
+      var BILLING = '일반과세자(사업자등록번호 116-09-12478) 정식 허가 영업용 업체입니다.' +
+        '<br>차량 내 무선 카드단말기로 법인카드·개인 신용카드 현장 결제가 되고, 전자세금계산서(이메일 발행)·사업자 지출증빙 현금영수증·거래명세서를 모두 발급해 드립니다.' +
+        '<br>예약하실 때 "카드결제 예정"이나 세금계산서 필요 여부를 말씀해 주세요. (세금계산서 발행 시 부가세 별도)';
+
+      var VEHICLE = '2026년 11월 출고 신형 스타리아 7인승 특장 롱바디입니다. 정식 영업용 차량번호는 경91자 1577입니다.' +
+        '<br>VIP 브라운 리무진 시트와 방음·방진, 요트 바닥재 시공으로 임원 출장·바이어 의전에도 쓰고, 확장형 트렁크에 대형 캐리어 10개 이상을 싣습니다.';
+
+      var BUYER = '네, 김해공항 입국장에서 해외 바이어를 픽업해 거제 고현·장평·옥포·아주동 사업장이나 호텔까지 모시는 의전 운행을 합니다.' +
+        '<br>삼성중공업·한화오션 방문 일정에 맞춰 배차하고, 일본인 고객은 LINE(7uUbqYgg2a)으로도 상담하실 수 있습니다.';
+
+      var CHANGE = '일정 변경이나 취소는 전화 010-5196-8204 또는 카카오톡 공식채널로 미리 연락 주시면 조율해 드립니다.' +
+        '<br>원하시는 시간대 배차를 위해 출발 1~3일 전 예약을 권장하며, 24시간 사전 예약제로 운영합니다.';
+
+      var FALLBACK = '죄송합니다. 그 부분은 제가 바로 확정해서 안내드리기 어렵습니다.' +
+        '<br>정확한 금액과 배차는 24시간 전화 010-5196-8204로 바로 안내해 드립니다. 전화가 어려우시면 카카오톡 채널로 문의해 주세요.';
+
+      function answer(raw) {
+        var t = String(raw == null ? '' : raw).toLowerCase().replace(/\s+/g, ' ').trim();
+        var lang = detectLang(String(raw == null ? '' : raw));
+        var out;
+
+        if (!t) return { intent: 'empty', html: GREETING, actions: [A_CALL, A_KAKAO] };
+
+        // 1) 인사만
+        if (t.length <= 12 && /^(안녕|하이|반가|hello|hi\b|こんにちは|はじめまして)/.test(t)) {
+          out = GREETING;
+        }
+
+        // 2) 한화오션 (아주·옥포 두 조선소)
+        if (!out && has(t, ['한화오션', '한화 오션', 'hanwha'])) {
+          out = '한화오션은 <strong>아주조선소(아주동)</strong>와 <strong>옥포조선소(옥포동)</strong> 두 곳에서 픽업합니다.' +
+            '<br>• 아주동·상동동·문동동 → 공항까지 예상 75~85분' +
+            '<br>• 옥포동·능포동·덕포동 → 공항까지 예상 70~80분' +
+            '<br>(교통량·시간대에 따라 달라지는 예상치입니다.)' +
+            '<br>조선소 정문까지 직접 들어가 모시고, 요금은 공항 편도 <strong>차량 1대 정액 150,000원~</strong>입니다. 출장 증빙(세금계산서·법인카드)도 가능합니다.';
+          return { intent: 'zone-hanwha', html: out + langNote(lang), actions: [A_CALL, A_KAKAO], lang: lang };
+        }
+
+        // 3) 지역
+        if (!out) {
+          for (var i = 0; i < ZONES.length; i++) {
+            if (has(t, ZONES[i].keys)) {
+              var z = ZONES[i];
+              var ktxTogether = has(t, ['부산역', '창원중앙역', 'ktx', '기차', 'train', '駅']);
+              if (ktxTogether) {
+                return {
+                  intent: 'zone-ktx-' + z.id,
+                  html: KTX + '<br><br><strong>' + z.name + '</strong>에서도 픽업하며, 같은 차로 공항까지는 예상 ' + z.min + '입니다. (교통량·시간대에 따라 달라지는 예상치)' + langNote(lang),
+                  actions: [A_CALL, A_KAKAO],
+                  lang: lang
+                };
+              }
+              return { intent: 'zone-' + z.id, html: zoneHtml(z) + langNote(lang), actions: [A_CALL, A_KAKAO], lang: lang };
+            }
+          }
+        }
+
+        // 4) 요금
+        if (!out && has(t, ['요금', '가격', '얼마', '비용', '금액', '정액', 'price', 'fare', 'cost', 'how much', '料金', 'いくら', '値段'])) {
+          out = PRICE;
+        }
+
+        // 5) 소요 시간
+        if (!out && has(t, ['몇 분', '몇분', '소요', '걸려', '걸립', '얼마나', '시간', 'minutes', 'how long', '所要', '何分'])) {
+          out = DURATION;
+        }
+
+        // 6) 변경·취소 (예약이라는 말이 함께 와도 변경·취소를 먼저 안내)
+        if (!out && has(t, ['변경', '취소', '연기', 'cancel', 'change', '変更', 'キャンセル'])) {
+          out = CHANGE;
+        }
+
+        // 7) 예약 방법
+        if (!out && has(t, ['예약', '신청', '접수', 'booking', 'reserve', 'reservation', '予約'])) {
+          out = BOOKING;
+        }
+
+        // 7) 새벽·심야
+        if (!out && has(t, ['새벽', '심야', '야간', '밤', '24시', '24시간', 'early', 'dawn', 'midnight', 'night', '深夜', '早朝', '夜'])) {
+          out = EARLY;
+        }
+
+        // 8) KTX·기차
+        if (!out && has(t, ['부산역', '창원중앙역', 'ktx', '기차', 'train', '駅'])) {
+          out = KTX;
+        }
+
+        // 9) 인원·짐
+        if (!out && (has(t, ['인원', '몇 명', '몇명', '사람', '짐', '캐리어', '골프백', '수하물', 'luggage', 'baggage', '荷物', '人数']) || /[0-9]+ ?명|[0-9]+ ?인(?:원|분|승)/.test(t))) {
+          out = CAPACITY;
+        }
+
+        // 10) 증빙·결제
+        if (!out && has(t, ['세금계산서', '법인카드', '현금영수증', '영수증', '증빙', '결제', '카드', 'invoice', 'receipt', 'card', '領収書'])) {
+          out = BILLING;
+        }
+
+        // 11) 차량
+        if (!out && has(t, ['차량', '차종', '스타리아', '버스', 'vehicle', 'staria', '차 크기'])) {
+          out = VEHICLE;
+        }
+
+        // 12) 바이어·외국인
+        if (!out && has(t, ['바이어', '외국인', '일본', 'japanese', 'japan', '의전', 'interpreter', '通訳'])) {
+          out = BUYER;
+        }
+
+        // 14) 감사 인사
+        if (!out && has(t, ['고마', '감사', 'thank', 'ありがとう'])) {
+          out = '감사합니다. 예약과 확정 견적은 24시간 전화 010-5196-8204로 바로 안내해 드립니다.';
+        }
+
+        if (out) {
+          return { intent: 'answered', html: out + langNote(lang), actions: [A_CALL, A_KAKAO], lang: lang };
+        }
+
+        var acts = [A_CALL, A_KAKAO];
+        if (lang === 'ja') acts = [A_CALL, A_LINE, A_KAKAO];
+        if (lang === 'en') acts = [A_CALL, A_KAKAO];
+        return { intent: 'unknown', html: FALLBACK + langNote(lang), actions: acts, lang: lang };
+      }
+
+      return { answer: answer, zones: ZONES, greeting: GREETING };
+    })();
+    /* ==GJC-CORE-END== */
+
+    var root = document.getElementById('gjcRoot');
+    if (!root) return;
+
+    var launcher = document.getElementById('gjcLauncher');
+    var panel = document.getElementById('gjcPanel');
+    var closeBtn = document.getElementById('gjcClose');
+    var log = document.getElementById('gjcLog');
+    var quick = document.getElementById('gjcQuick');
+    var form = document.getElementById('gjcForm');
+    var input = document.getElementById('gjcInput');
+    var sendBtn = document.getElementById('gjcSend');
+    var note = document.getElementById('gjcNote');
+    var sub = document.getElementById('gjcSub');
+
+    var AI_ON = !!GJCAI_ENDPOINT;
+    var history = [];
+    var busy = false;
+    var started = false;
+    var isOpen = false;
+
+    if (AI_ON) {
+      if (sub) sub.textContent = '궁금한 점을 그대로 물어보세요';
+      if (note) note.textContent = 'AI 도우미가 안내하며, 확정 요금·배차는 24시간 전화로 확정해 드립니다.';
+    }
+
+    var QUICK = [
+      { label: '요금이 얼마예요?', q: '요금이 얼마예요?' },
+      { label: '고현에서 몇 분 걸려요?', q: '고현에서 몇 분 걸려요?' },
+      { label: '새벽에도 되나요?', q: '새벽 4시 출발도 되나요?' },
+      { label: '예약은 어떻게 해요?', q: '예약은 어떻게 해요?' }
+    ];
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function scrollDown() { log.scrollTop = log.scrollHeight; }
+
+    function addMsg(html, mine) {
+      var div = document.createElement('div');
+      div.className = 'gjc-msg ' + (mine ? 'gjc-user' : 'gjc-bot');
+      if (mine) { div.textContent = html; } else { div.innerHTML = html; }
+      log.appendChild(div);
+      scrollDown();
+      return div;
+    }
+
+    function addActs(container, actions) {
+      if (!actions || !actions.length) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'gjc-acts';
+      actions.forEach(function (a) {
+        var link = document.createElement('a');
+        link.className = 'gjc-act' + (a.kind ? ' gjc-act--' + a.kind : '');
+        link.href = a.href;
+        link.textContent = a.label;
+        if (a.href.indexOf('tel:') !== 0) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+        wrap.appendChild(link);
+      });
+      container.appendChild(wrap);
+      scrollDown();
+    }
+
+    function addBot(html, actions) {
+      var line = addMsg(html, false);
+      addActs(line, actions);
+      return line;
+    }
+
+    function addTyping() {
+      var div = document.createElement('div');
+      div.className = 'gjc-msg gjc-bot gjc-typing';
+      div.setAttribute('aria-label', '답변 준비 중');
+      div.innerHTML = '<span></span><span></span><span></span>';
+      log.appendChild(div);
+      scrollDown();
+      return div;
+    }
+
+    function setBusy(state) {
+      busy = state;
+      if (sendBtn) sendBtn.disabled = state;
+    }
+
+    function renderQuick() {
+      quick.innerHTML = '';
+      QUICK.forEach(function (item) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gjc-chip';
+        b.textContent = item.label;
+        b.addEventListener('click', function () {
+          input.value = item.q;
+          send(item.q);
+        });
+        quick.appendChild(b);
+      });
+    }
+
+    function askAI(text, cb) {
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, GJCAI_TIMEOUT);
+      var done = function (reply) {
+        clearTimeout(timer);
+        cb(reply || null);
+      };
+      try {
+        fetch(GJCAI_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, history: history.slice(-6), page: 'geoje' }),
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function (res) {
+          if (!res.ok) throw new Error('http ' + res.status);
+          return res.json();
+        }).then(function (data) {
+          var reply = data && (data.reply || data.answer || data.text);
+          if (typeof reply !== 'string' || !reply.trim()) throw new Error('empty');
+          done(reply.trim());
+        }).catch(function () { done(null); });
+      } catch (e) {
+        done(null);
+      }
+    }
+
+    function localAnswer(text) {
+      var r = GJCA.answer(text);
+      return { html: r.html, actions: r.actions, isAI: false };
+    }
+
+    function send(text) {
+      text = String(text || '').trim();
+      if (!text || busy) return;
+      input.value = '';
+      addMsg(text, true);
+      history.push({ role: 'user', content: text });
+      setBusy(true);
+      var typing = addTyping();
+      var startedAt = Date.now();
+
+      var finish = function (reply) {
+        var wait = Math.max(0, 260 - (Date.now() - startedAt));
+        setTimeout(function () {
+          if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+          addBot(reply.html, reply.actions);
+          setBusy(false);
+          if (!isOpen) return;
+          input.focus();
+        }, wait);
+      };
+
+      if (AI_ON) {
+        askAI(text, function (reply) {
+          if (reply) {
+            history.push({ role: 'assistant', content: reply });
+            finish({ html: esc(reply).replace(/\n/g, '<br>'), actions: [], isAI: true });
+          } else {
+            var local = localAnswer(text);
+            history.push({ role: 'assistant', content: local.html.replace(/<[^>]+>/g, ' ') });
+            finish(local);
+          }
+        });
+      } else {
+        var localNow = localAnswer(text);
+        history.push({ role: 'assistant', content: localNow.html.replace(/<[^>]+>/g, ' ') });
+        finish(localNow);
+      }
+    }
+
+    function openPanel() {
+      if (isOpen) return;
+      isOpen = true;
+      panel.hidden = false;
+      root.classList.add('is-open');
+      launcher.setAttribute('aria-expanded', 'true');
+      if (!started) {
+        started = true;
+        addBot(GJCA.greeting, [{ label: '전화 010-5196-8204', href: 'tel:010-5196-8204', kind: 'call' }]);
+      }
+      setTimeout(function () { input.focus(); }, 40);
+    }
+
+    function closePanel() {
+      if (!isOpen) return;
+      isOpen = false;
+      panel.hidden = true;
+      root.classList.remove('is-open');
+      launcher.setAttribute('aria-expanded', 'false');
+      launcher.focus();
+    }
+
+    launcher.addEventListener('click', openPanel);
+    closeBtn.addEventListener('click', closePanel);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      send(input.value);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen) closePanel();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!isOpen) return;
+      if (root.contains(e.target)) return;
+      closePanel();
+    });
+
+    renderQuick();
+  })();
+</script>
+
 
   <script>
     (function () {
