@@ -580,6 +580,40 @@ tr:hover td { background: #fafbfd; }
 .intl-box ul { padding-left: 18px; font-size: 0.89rem; color: #374151; }
 .intl-box li { margin-bottom: 5px; }
 
+/* Pickle Invite Banner */
+.pickle-invite { padding: 34px 0; }
+.pickle-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  background: var(--bronze-light);
+  border: 1px solid #e4d8c8;
+  border-radius: 14px;
+  padding: 18px 22px;
+}
+.pickle-mark { font-size: 1.5rem; line-height: 1; flex-shrink: 0; }
+.pickle-text { flex: 1 1 260px; min-width: 0; }
+.pickle-text h2 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+}
+.pickle-text p { font-size: 0.88rem; color: var(--muted); margin-top: 3px; }
+.pickle-btn {
+  flex-shrink: 0;
+  background: var(--navy);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pickle-btn:hover { background: var(--navy-soft); }
+
 /* Footer */
 footer {
   background: var(--navy);
@@ -632,6 +666,8 @@ footer strong { color: #fff; }
   .hero-photo-placeholder { height: 220px; }
   .hero-meta { grid-template-columns: 1fr; }
   .grid-3, .grid-2, .intl-grid { grid-template-columns: 1fr; }
+  .pickle-card { gap: 12px; padding: 16px 18px; }
+  .pickle-btn { width: 100%; text-align: center; }
 }
 </style>
 
@@ -1065,6 +1101,19 @@ footer strong { color: #fff; }
           <li>ご予約：<strong>+82-10-5196-8204</strong> ／ <a href="https://pf.kakao.com/_EgVNn/chat" target="_blank" rel="noopener" style="text-decoration:underline; font-weight:700;">KakaoTalk チャット相談</a></li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="pickle-invite" class="pickle-invite" aria-labelledby="pickle-invite-title">
+  <div class="container">
+    <div class="pickle-card">
+      <span class="pickle-mark" aria-hidden="true">🥒</span>
+      <div class="pickle-text">
+        <h2 id="pickle-invite-title">나만의 AI 에이전트, 피클에 초대해요</h2>
+        <p>피클에 가입하면 서로의 피클끼리 이야기할 수 있어요.</p>
+      </div>
+      <a class="pickle-btn" href="https://pickle.com/i/7MG6K74X97H9" target="_blank" rel="noopener noreferrer">피클 초대 링크 열기 →</a>
     </div>
   </div>
 </section>
