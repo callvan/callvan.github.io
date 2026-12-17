@@ -670,7 +670,7 @@
       <div class="tiresum">
         <span class="ico" aria-hidden="true">🛞</span>
         <span class="t">순정 타이어 추천 · 3사 기표가</span>
-        <span class="s" id="tiresub">금호·넥센·한국 2026 현행</span>
+        <span class="s" id="tiresub">가성비·고급형·프리미엄 3단계</span>
       </div>
       <div class="tirebody" id="tirebody"></div>
     </section>
@@ -788,7 +788,7 @@
     oil: null,
     air: get('eo:air','1')!=='0',
     tireSize: '',
-    tireTier: get('eo:ttier','value'),
+    tireTier: (function(v){ return (v==='advanced'||v==='premium'||v==='economy') ? v : 'economy'; })(get('eo:ttier','economy')),
     tireVeh: 'sedan',
     tireQty: num(get('eo:tqty','4'), 4),
     tireDisc: Math.min(60, Math.max(0, num(get('eo:tdisc','0'), 0)))
@@ -1705,31 +1705,41 @@
     return Math.round((price * (100 - S.tireDisc) / 100) / 100) * 100;
   }
 
-  /* 브랜드별 현행 추천 모델 탐색 (단종 제외, 규격에 맞는 현행 보완 라인업 자동 매칭) */
+  /* 브랜드별 현행 추천 모델 탐색 — 3단계: 가성비(TA21·i.Q·라우펜) / 고급형(TA51+·엔프리즈S·H318·HP51·GTX·HP3) / 프리미엄(마제스티·슈프림·S2AS·HP72·HPX) */
   function pickBrandModel(brand, veh, tier, size){
     var candidates = [];
     if(veh === 'van'){
-      candidates = brand==='금호' ? ['kh-lt','kh-ta21','kh-hp51']
-                 : brand==='넥센' ? ['nx-lt','nx-nprizs','nx-gtx']
-                 : ['hk-lt','hk-h318','hk-ra55'];
-    } else if(veh === 'suv'){
-      if(tier === 'value'){
-        candidates = brand==='금호' ? ['kh-hp51','kh-ta51p','kh-ta21']
+      candidates = brand==='금호' ? ['kh-lt','kh-ta21']
+                 : brand==='넥센' ? ['nx-lt','nx-iq']
+                 : ['hk-lt','hk-lf-lh41'];
+    } else if(tier === 'economy'){
+      if(veh === 'suv'){
+        candidates = brand==='금호' ? ['kh-ta21']
+                   : brand==='넥센' ? ['nx-iq']
+                   : ['hk-lf-ld01','hk-lf-lh01','hk-lf-lh41'];
+      } else {
+        candidates = brand==='금호' ? ['kh-ta21']
+                   : brand==='넥센' ? ['nx-iq']
+                   : ['hk-lf-lh01','hk-lf-lh41','hk-lf-ld01'];
+      }
+    } else if(tier === 'advanced'){
+      if(veh === 'suv'){
+        candidates = brand==='금호' ? ['kh-hp51','kh-ta51p']
                    : brand==='넥센' ? ['nx-gtx','nx-nprizs']
                    : ['hk-ra55','hk-h318'];
       } else {
-        candidates = brand==='금호' ? ['kh-hp72','kh-ta92','kh-hp51']
-                   : brand==='넥센' ? ['nx-supreme','nx-gtx']
-                   : ['hk-ra43','hk-h472','hk-h462'];
-      }
-    } else { // sedan
-      if(tier === 'value'){
-        candidates = brand==='금호' ? ['kh-ta51p','kh-ta21','kh-hp51']
+        candidates = brand==='금호' ? ['kh-ta51p','kh-hp51']
                    : brand==='넥센' ? ['nx-nprizs','nx-gtx']
                    : ['hk-h318','hk-ra55'];
+      }
+    } else { // premium
+      if(veh === 'suv'){
+        candidates = brand==='금호' ? ['kh-hp72','kh-ta92']
+                   : brand==='넥센' ? ['nx-supreme']
+                   : ['hk-ra43','hk-h472'];
       } else {
         candidates = brand==='금호' ? ['kh-ta91p','kh-ta92','kh-hp72']
-                   : brand==='넥센' ? ['nx-supreme','nx-nprizs']
+                   : brand==='넥센' ? ['nx-supreme']
                    : ['hk-h462','hk-h472','hk-ra43'];
       }
     }
@@ -1739,14 +1749,28 @@
       var m = TIRE_BY_ID[candidates[i]];
       if(m && getTirePrice(m.id, size) !== null){ matched = m; break; }
     }
-    /* 최상급 플래그십 대안 확인 (승용 고급형에서 TA92 / H472 함께 제공) */
+    /* 최상급 플래그십 대안 (승용 프리미엄에서 마제스티 X TA92 / 벤투스 에어 S H472 병기) */
     var alt = null;
     if(veh==='sedan' && tier==='premium' && matched){
       var altId = brand==='금호' ? (matched.id==='kh-ta91p' ? 'kh-ta92' : null)
                 : brand==='한국' ? (matched.id==='hk-h462' ? 'hk-h472' : null) : null;
       if(altId && getTirePrice(altId, size) !== null) alt = TIRE_BY_ID[altId];
     }
-    return { model: matched || primary, price: matched ? getTirePrice(matched.id, size) : null, isFallback: matched && matched.id !== primary.id, alt: alt };
+    /* 가성비/고급형에 미생산 규격일 경우 상위 등급 현행 추천 모델 안내 */
+    var upAlt = null, upTier = null;
+    if(!matched && tier !== 'premium'){
+      var nextTier = (tier === 'economy') ? 'advanced' : 'premium';
+      var up = pickBrandModel(brand, veh, nextTier, size);
+      if(up && up.price !== null){ upAlt = up.model; upTier = nextTier; }
+    }
+    return {
+      model: matched || primary,
+      price: matched ? getTirePrice(matched.id, size) : null,
+      isFallback: matched && matched.id !== primary.id,
+      alt: alt,
+      upAlt: upAlt,
+      upTier: upTier
+    };
   }
 
   function drawTires(){
@@ -1772,8 +1796,9 @@
     /* 2. 가성비/고급형 + 승용/SUV + 수량 컨트롤 */
     html += '<div class="tctrls">';
     html += '<div class="tseg tier">' +
-      '<button type="button" data-ttier="value" class="'+(S.tireTier==='value'?'on':'')+'">가성비 추천</button>' +
-      '<button type="button" data-ttier="premium" class="'+(S.tireTier==='premium'?'on':'')+'">고급형 추천</button>' +
+      '<button type="button" data-ttier="economy" class="'+(S.tireTier==='economy'?'on':'')+'">가성비</button>' +
+      '<button type="button" data-ttier="advanced" class="'+(S.tireTier==='advanced'?'on':'')+'">고급형</button>' +
+      '<button type="button" data-ttier="premium" class="'+(S.tireTier==='premium'?'on':'')+'">프리미엄</button>' +
     '</div>';
     html += '<div class="tseg">' +
       '<button type="button" data-tveh="sedan" class="'+(S.tireVeh==='sedan'?'on':'')+'">승용</button>' +
@@ -1826,7 +1851,14 @@
         html += '<div class="tfinal-row"><span class="tfinal-lbl">'+S.tireQty+'본 합계</span>' +
           '<span class="tfinal-amt'+(S.tireDisc>0?' disc':'')+'">'+fmt(fin * S.tireQty)+'원</span></div>';
       } else {
-        html += '<div class="tlist-row"><span>'+S.tireSize+'</span><span>미등록 규격</span></div>';
+        var missLbl = (m.id==='nx-iq') ? '13~16" 전용 (미생산)' : '해당 규격 미생산';
+        html += '<div class="tlist-row"><span>'+S.tireSize+'</span><span>'+missLbl+'</span></div>';
+        if(p.data.upAlt){
+          var uRaw = getTirePrice(p.data.upAlt.id, S.tireSize);
+          var uFin = applyDisc(uRaw);
+          var uTierTxt = p.data.upTier==='advanced' ? '고급형' : '프리미엄';
+          html += '<button type="button" class="talt-note" style="width:100%;text-align:left;border:1px solid var(--navy-border);cursor:pointer" data-ttier="'+p.data.upTier+'">↑ '+uTierTxt+' 대안: <b>'+p.data.upAlt.name+'</b> · '+fmt(uFin)+'원/본 →</button>';
+        }
         html += '<button type="button" class="tmiss-btn" data-k="tire:'+m.id+':'+S.tireSize+'">기표가 직접 입력</button>';
       }
       if(p.data.alt){
@@ -1897,7 +1929,7 @@
     });
     var sep = document.createElement('span'); sep.className='fltlbl'; sep.style.marginLeft='6px'; sep.textContent='등급';
     bbar.appendChild(sep);
-    [['','전체'],['value','가성비'],['premium','고급형']].forEach(function(p){
+    [['','전체'],['economy','가성비'],['advanced','고급형'],['premium','프리미엄']].forEach(function(p){
       var el=document.createElement('button'); el.type='button';
       el.className='fpill fuel-p'+(TM.tier===p[0]?' on':'');
       el.textContent=p[1];
@@ -1937,7 +1969,7 @@
         var raw = getTirePrice(r.id, r.size) || r.price;
         var fin = applyDisc(raw);
         var cur = (S.tireSize && r.size === S.tireSize) ? ' cur' : '';
-        var tierTxt = r.tier==='value' ? '가성비' : '고급형';
+        var tierTxt = r.tier==='economy' ? '가성비' : (r.tier==='advanced' ? '고급형' : '프리미엄');
         var vehTxt = r.veh==='suv' ? 'SUV' : (r.veh==='both' ? '승용·SUV' : (r.veh==='van' ? '상용' : '승용'));
         html += '<div class="tmrow'+cur+'">' +
           '<span class="sz">'+r.size+'</span>' +
