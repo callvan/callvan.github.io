@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=JetBrains+Mono:wght@400;700&display=swap">
 <script src="data.js?v=20261216"></script>
+<script src="parts-and-cars-patch.js?v=20261217"></script>
 <style>
   :root{
     --ink:#171a1f; --ink-2:#4c5057; --muted:#8a8478;
@@ -335,6 +336,137 @@
     .sheet{margin-top:0}
     .total .tnum{font-size:46px}
   }
+/* =====================================================================
+   차종 검색창(searchInput) 고시인성 CSS — 최종본 (2026-12-17)
+   · 1부: 제미나이 Neon(사고수준 높음) 제안 원문
+     공유 https://share.gemini.google/IIcsnUUovjkc
+   · 2부: 이 저장소 사정에 맞춘 보완(다크 모드)
+   붙이는 곳: index.html 의 기존 <style> 블록 맨 끝(같은 선택자를 덮어쓴다).
+   ===================================================================== */
+
+/* ---------- 1부 : 제미나이 제안 ---------- */
+.picklabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink, #1f1d1a);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.searchrow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+#q {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 76px;            /* 기존 60px → 76px (장갑 낀 손·서서 조작) */
+  font-family: var(--font-body);
+  font-size: 24px;             /* 기존 19px → 24px */
+  font-weight: 800;            /* 기존 700 → 800 */
+  color: var(--ink, #1f1d1a);
+  letter-spacing: -0.3px;
+  background-color: #ffffff;
+  border: 3px solid var(--ink, #1f1d1a);   /* 기존 2px 연한 선 → 3px 진한 선 */
+  border-radius: 16px;
+  padding: 0 64px 0 66px;      /* 아이콘 32px + 간격 확보 */
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+  outline: 2px solid transparent;          /* 고대비 모드에서도 포커스 유지 */
+  outline-offset: 2px;
+  transition: border-color 0.12s, box-shadow 0.12s, background-color 0.12s;
+}
+
+#q:hover {
+  border-color: #b45309;
+}
+
+#q:focus {
+  border-color: #b45309;                   /* #f5a300 단독은 흰 배경 대비 2.1:1 → 톤 낮춤 */
+  background-color: #fffdf5;
+  box-shadow: 0 0 0 6px rgba(245, 163, 0, 0.45), 0 6px 18px rgba(0, 0, 0, 0.12);
+  outline: 2px solid transparent;
+}
+
+#q::placeholder {
+  color: #57534e;              /* 기존 --muted(#8a8478)보다 진하게, 대비 7.6:1 */
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  opacity: 1;                  /* Firefox 기본 반투명 차단 */
+}
+
+.qicon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: var(--ink, #1f1d1a);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  pointer-events: none;
+  transition: stroke 0.12s;
+}
+
+.searchrow:focus-within .qicon {
+  stroke: #b45309;
+}
+
+.qhint {
+  font-size: 15px;
+  font-weight: 600;
+  color: #44403c;
+  margin: 10px 4px 0;
+  line-height: 1.4;
+}
+
+/* 모바일 360~430px */
+@media (max-width: 430px) {
+  .picklabel { font-size: 20px; margin-bottom: 8px; }
+  #q {
+    min-height: 62px;
+    font-size: 19px;           /* 16px 미만이면 iOS 가 자동 확대 */
+    border-radius: 14px;
+    padding: 0 52px 0 54px;
+  }
+  #q::placeholder { font-size: 16px; }
+  .qicon { left: 16px; width: 26px; height: 26px; }
+  .qhint { font-size: 13.5px; margin: 8px 2px 0; }
+}
+
+/* ---------- 2부 : 다크 모드 보완 (이 추가분만 있으면 야간에 흰 판이 번쩍인다) ----------
+   index.html 은 prefers-color-scheme: dark 에서 --card/--ink 등이 어두운 값으로 바뀐다. */
+@media (prefers-color-scheme: dark) {
+  #q {
+    background-color: var(--card);
+    border-color: var(--ink-2);
+    color: var(--ink);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  }
+  #q:hover { border-color: var(--amber); }
+  #q:focus {
+    border-color: var(--amber);
+    background-color: var(--paper-2);
+    box-shadow: 0 0 0 6px rgba(255, 176, 32, 0.35), 0 6px 18px rgba(0, 0, 0, 0.5);
+  }
+  #q::placeholder { color: var(--muted); }
+  .qicon { stroke: var(--ink-2); }
+  .searchrow:focus-within .qicon { stroke: var(--amber); }
+  .qhint { color: var(--ink-2); }
+}
+
+/* ---------- 3부 : 이응 보완 — .picklabel margin-bottom(10px) 때문에 .pickhead 아래 여백이 과하게 벌어지지 않게 */
+.pickhead { margin-bottom: 4px; }
+
 </style>
 </head>
 <body>
