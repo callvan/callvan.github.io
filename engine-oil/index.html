@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="data.js?v=20261216"></script>
 <script src="parts-and-cars-patch.js?v=20261217"></script>
-<script src="import-and-tire-data.js?v=20261217"></script>
+<script src="import-and-tire-data.js?v=20261218"></script>
 <style>
   :root{
     --ink:#171a1f; --ink-2:#4c5057; --muted:#787267;
@@ -24,7 +24,9 @@
     --navy:#1c2d4a; --navy-soft:#e8eef8; --navy-border:#b7c9e6;
     --green:#1e6b43; --green-soft:#e6f4ec;
     --line-strong:#bfb49c;
-    --red:#b23c2a;
+    --red:#c62828; --red-deep:#991b1b; --red-soft:#fdecea; --red-border:#e69b93;
+    --c5:#4338ca; --c5-soft:#eef2ff; --c5-border:#a5b4fc;
+    --ev:#0f766e; --ev-soft:#e6f7f5; --ev-border:#7dd3c8;
     --shadow:0 1px 2px rgba(30,25,10,.10), 0 8px 24px -12px rgba(30,25,10,.35);
     --font-display:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
     --font-body:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
@@ -39,7 +41,9 @@
       --navy:#9cc2ff; --navy-soft:#1a273d; --navy-border:#314a72;
       --green:#7fe0a8; --green-soft:#163124;
       --line-strong:#4b5361;
-      --red:#ff7a63;
+      --red:#ff6b57; --red-deep:#ffb4a8; --red-soft:#3a1916; --red-border:#85332a;
+      --c5:#a5b4fc; --c5-soft:#1e2246; --c5-border:#4f5aa8;
+      --ev:#5eead4; --ev-soft:#10312f; --ev-border:#236c66;
       --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 30px -14px rgba(0,0,0,.9);
     }
   }
@@ -156,6 +160,10 @@
   .fpill:hover{border-color:var(--line-strong)}
   .fpill.on{background:var(--ink); color:var(--card); border-color:var(--ink)}
   .fpill.fuel-p.on{background:var(--amber-soft); color:var(--amber-deep); border-color:var(--amber)}
+  .fpill.spec-c5{color:var(--c5); border-color:var(--c5-border); background:var(--c5-soft)}
+  .fpill.spec-c5.on{background:var(--c5); color:#fff; border-color:var(--c5)}
+  .fpill.spec-red{color:var(--red); border-color:var(--red-border); background:var(--red-soft)}
+  .fpill.spec-red.on{background:var(--red); color:#fff; border-color:var(--red)}
   .fpill .n{font-family:var(--font-num); font-size:10.5px; opacity:.72; margin-left:3px}
 
   .chiplabel{font-size:12.5px; color:var(--ink-2); margin:13px 2px 7px; letter-spacing:.1px; font-weight:800}
@@ -204,6 +212,9 @@
   .row .rmeta .sep{color:var(--line-strong); font-size:11px}
   .row .rmeta .rmeta-warn{font-style:normal; color:var(--amber-deep); font-weight:700; margin-left:2px}
   .row .rmeta .rmeta-spec{font-style:normal; color:var(--navy); font-weight:700; font-family:var(--font-num); font-size:11.5px}
+  .row .rmeta .rmeta-c5{font-style:normal; display:inline-block; padding:0 5px; border-radius:4px; background:var(--c5-soft); color:var(--c5); border:1px solid var(--c5-border); font-weight:800; font-size:10.5px; font-family:var(--font-num)}
+  .row .rmeta .rmeta-sp{font-style:normal; display:inline-block; padding:0 5px; border-radius:4px; background:var(--amber-soft); color:var(--amber-deep); border:1px solid var(--amber); font-weight:800; font-size:10.5px; font-family:var(--font-num)}
+  .row .rmeta .rmeta-red{font-style:normal; display:inline-block; padding:0 6px; border-radius:4px; background:var(--red); color:#fff; font-weight:800; font-size:10.5px; font-family:var(--font-num)}
   .row .rv{margin-top:2px; font-family:var(--font-num); font-size:12.5px; font-weight:700; color:var(--ink-2); white-space:nowrap; flex:none; text-align:right}
   .empty{padding:18px 8px; color:var(--ink-2); font-size:14.5px; line-height:1.45}
   .morebtn{
@@ -228,22 +239,57 @@
   .change{margin-left:auto; flex:none; background:var(--card); border:1px solid var(--line-strong); color:var(--ink-2);
     border-radius:9px; padding:8px 11px; font-family:var(--font-body); font-size:12.5px; font-weight:700; cursor:pointer}
 
-  /* Import OEM Recommendation Banner */
+  /* Universal OEM Oil Spec Banner (All Vehicles + C4/C5 Emphasis + Red Unstocked Alert) */
   .impspec{
-    display:none; margin:4px 0 10px; padding:11px 13px; border-radius:12px;
-    background:var(--navy-soft); border:1px solid var(--navy-border); color:var(--ink);
+    display:none; margin:4px 0 11px; padding:11px 13px; border-radius:12px;
+    background:var(--navy-soft); border:1.5px solid var(--navy-border); color:var(--ink);
   }
   .impspec.on{display:block}
-  .impspec-top{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:5px}
+  .impspec.spec-c5{
+    background:var(--c5-soft); border:2px solid var(--c5);
+    box-shadow:0 3px 12px rgba(67,56,202,.13);
+  }
+  .impspec.spec-special{
+    background:var(--amber-soft); border:2px solid var(--amber);
+  }
+  .impspec.spec-c4,.impspec.spec-none{
+    background:var(--red-soft); border:2px solid var(--red);
+    box-shadow:0 4px 14px rgba(198,40,40,.16);
+  }
+  .impspec-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px}
+  .impspec-special{
+    display:none; font-size:11.5px; font-weight:900; padding:2px 8px; border-radius:6px; letter-spacing:-.1px;
+  }
+  .impspec-special.on{display:inline-flex; align-items:center; gap:3px}
+  .impspec-special.c5{background:#3730a3; color:#fff}
+  .impspec-special.sp{background:#b45309; color:#fff}
+  .impspec-special.c4,.impspec-special.none{background:var(--red); color:#fff}
   .impspec-badge{
     font-family:var(--font-num); font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:6px;
     background:#162540; color:#ffd27a;
   }
+  .impspec.spec-c5 .impspec-badge{background:var(--card); color:var(--c5); border:1px solid var(--c5-border)}
+  .impspec.spec-c4 .impspec-badge,.impspec.spec-none .impspec-badge{background:var(--card); color:var(--red-deep); border:1px solid var(--red-border)}
   .impspec-visc{
     font-family:var(--font-num); font-size:12px; font-weight:800; padding:2px 8px; border-radius:6px;
     background:var(--card); border:1px solid var(--navy-border); color:var(--navy);
   }
-  .impspec-rec{font-size:13.5px; font-weight:800; color:var(--navy)}
+  .impspec.spec-c5 .impspec-visc{border-color:var(--c5-border); color:var(--c5)}
+  .impspec.spec-c4 .impspec-visc,.impspec.spec-none .impspec-visc{border-color:var(--red-border); color:var(--red-deep)}
+  .impspec-match{
+    margin-left:auto; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px;
+    background:var(--green-soft); color:var(--green); border:1px solid rgba(30,107,67,.28);
+  }
+  .impspec-match.none{background:var(--red); color:#fff; border-color:var(--red)}
+  .impspec-match.warn{background:var(--amber-soft); color:var(--amber-deep); border-color:var(--amber)}
+  .impspec-alert{
+    display:none; margin:6px 0 6px; padding:8px 10px; border-radius:9px;
+    background:var(--red); color:#fff; font-size:12.5px; font-weight:800; line-height:1.4;
+  }
+  .impspec-alert.on{display:block}
+  .impspec-rec{font-size:13px; font-weight:800; color:var(--navy); margin-bottom:3px}
+  .impspec.spec-c5 .impspec-rec{color:var(--c5)}
+  .impspec.spec-c4 .impspec-rec,.impspec.spec-none .impspec-rec{color:var(--red-deep)}
   .impspec-note{font-size:12.5px; color:var(--ink-2); line-height:1.45}
 
   /* Fuel selector */
@@ -273,10 +319,21 @@
   }
   .oilline:hover{border-color:var(--line-strong)}
   .oilline.sel{border-color:var(--amber); background:var(--amber-soft); box-shadow:0 0 0 2px rgba(245,163,0,.18)}
+  .oilline.oil-mismatch{
+    border-color:var(--red-border); border-left:4px solid var(--red); background:var(--red-soft);
+  }
+  .oilline.oil-mismatch .oname{color:var(--red-deep)}
+  .oilline.oil-mismatch .oprice b{color:var(--red-deep)}
+  .oilline.oil-mismatch:hover{border-color:var(--red)}
+  .oilline.oil-mismatch.sel{
+    border-color:var(--red); background:var(--red-soft); box-shadow:0 0 0 2px rgba(198,40,40,.28);
+  }
   .otick{width:18px; height:18px; border-radius:50%; border:1.5px solid var(--line-strong); flex:none; position:relative; background:var(--card)}
   .oilline.sel .otick{border-color:var(--amber); background:var(--amber)}
+  .oilline.oil-mismatch.sel .otick{border-color:var(--red); background:var(--red)}
   .oilline.sel .otick::after{content:""; position:absolute; left:5px; top:2px; width:5px; height:10px;
     border:solid #12151b; border-width:0 2px 2px 0; transform:rotate(42deg)}
+  .oilline.oil-mismatch.sel .otick::after{border-color:#fff}
   .obody{flex:1; min-width:0}
   .oname{display:block; font-size:14.5px; font-weight:700; line-height:1.25; overflow-wrap:anywhere}
   .otags{display:flex; gap:4px; flex-wrap:wrap; margin-top:3px}
@@ -288,6 +345,15 @@
   .tg.h{color:#1f6f63; border-color:#a9d6cd}
   .tg.dual{color:var(--amber-deep); border-color:var(--amber); font-weight:800}
   .tg.pick1{background:#162540; color:#ffd27a; border-color:#162540}
+  .tg.ok{background:var(--green-soft); color:var(--green); border-color:rgba(30,107,67,.35); font-weight:800}
+  .tg.allow{background:var(--amber-soft); color:var(--amber-deep); border-color:var(--amber); font-weight:700}
+  .tg.bad{background:var(--red); color:#fff; border-color:var(--red); font-weight:800}
+  .sechead .s.bad{color:var(--red); font-weight:800}
+  .oil-none-box{
+    padding:12px 13px; border-radius:11px; background:var(--red-soft);
+    border:2px solid var(--red); color:var(--red-deep); font-size:13px; font-weight:700; line-height:1.48;
+  }
+  .oil-none-box b{color:var(--red); font-weight:900}
   @media (prefers-color-scheme:dark){
     .tg.g{color:#9fd8a4; border-color:#33543a}
     .tg.d{color:#a8c6ea; border-color:#2f4664}
@@ -300,6 +366,7 @@
   .oilmore{margin-top:8px}
   .morebtn2{width:100%; padding:9px; border:1px dashed var(--line-strong); border-radius:10px; background:transparent;
     color:var(--ink-2); font-family:var(--font-body); font-size:12.5px; font-weight:700; cursor:pointer}
+  .morebtn2.has-bad{border-color:var(--red-border); color:var(--red-deep); background:var(--red-soft)}
   .others{display:none; margin-top:7px}
   .others.on{display:flex; flex-direction:column; gap:6px}
 
@@ -311,6 +378,12 @@
     border-radius:8px; padding:5px 9px; font-family:var(--font-body); font-size:11.5px; font-weight:700; cursor:pointer}
   .oiltip{display:none; margin:6px 2px 0; font-size:12px; font-weight:600; line-height:1.35; color:var(--amber-deep)}
   .oiltip.on{display:block}
+  .oiltip.bad{
+    margin:8px 0 0; padding:9px 11px; border-radius:10px;
+    background:var(--red-soft); border:1.5px solid var(--red); color:var(--red-deep); font-weight:800;
+  }
+  .oilcalc .f.bad{color:var(--red-deep)}
+  .oilcalc .f.bad b{color:var(--red)}
 
   .ctrl{display:flex; align-items:center; gap:10px; padding:11px 0; border-top:1px solid var(--line); margin-top:8px}
   .ctrl > label{font-size:13px; font-weight:700; color:var(--ink-2); flex:none; width:76px}
@@ -415,6 +488,29 @@
   }
   .tseg button.on{background:var(--ink); color:var(--card)}
   .tseg.tier button.on{background:var(--amber); color:#12151b}
+  .tseg.tier button.ev-btn{color:var(--ev)}
+  .tseg.tier button.ev-btn.on{background:var(--ev); color:#fff}
+  .ev-cnt{
+    display:inline-block; margin-left:3px; padding:0 5px; border-radius:999px;
+    font-family:var(--font-num); font-size:10px; font-weight:800;
+    background:var(--ev-soft); color:var(--ev); border:1px solid var(--ev-border);
+  }
+  .tseg.tier button.ev-btn.on .ev-cnt{background:rgba(255,255,255,.22); color:#fff; border-color:transparent}
+  .ev-mini{
+    display:inline-block; margin-left:4px; padding:0 4px; border-radius:4px;
+    background:var(--ev-soft); color:var(--ev); font-size:9.5px; font-weight:800;
+  }
+  .ev-info{
+    margin-bottom:9px; padding:8px 11px; border-radius:9px;
+    background:var(--ev-soft); border:1px solid var(--ev-border);
+    color:var(--ev); font-size:11.5px; font-weight:700; line-height:1.45;
+  }
+  .ev-jump{
+    display:inline-block; margin:4px 4px 0 0; padding:3px 8px; border-radius:6px;
+    border:1px solid var(--ev); background:var(--card); color:var(--ev);
+    font-family:var(--font-num); font-size:11px; font-weight:800; cursor:pointer;
+  }
+  .fpill.ev-p.on{background:var(--ev); color:#fff; border-color:var(--ev)}
   .tdiscbar{
     display:flex; align-items:center; gap:5px; flex-wrap:wrap;
     padding:8px 10px; border-radius:10px; background:var(--paper); border:1px solid var(--line); margin-bottom:10px;
@@ -604,10 +700,13 @@
 
     <div class="impspec" id="impspec">
       <div class="impspec-top">
+        <span class="impspec-special" id="impSpecial"></span>
         <span class="impspec-badge" id="impSpecCode"></span>
         <span class="impspec-visc" id="impVisc"></span>
-        <span class="impspec-rec" id="impRecTitle"></span>
+        <span class="impspec-match" id="impMatch"></span>
       </div>
+      <div class="impspec-alert" id="impAlert"></div>
+      <div class="impspec-rec" id="impRecTitle"></div>
       <div class="impspec-note" id="impRecNote"></div>
     </div>
 
@@ -670,7 +769,7 @@
       <div class="tiresum">
         <span class="ico" aria-hidden="true">🛞</span>
         <span class="t">순정 타이어 추천 · 3사 기표가</span>
-        <span class="s" id="tiresub">가성비·고급형·프리미엄 3단계</span>
+        <span class="s" id="tiresub">가성비·고급형·프리미엄·EV전용</span>
       </div>
       <div class="tirebody" id="tirebody"></div>
     </section>
@@ -699,7 +798,7 @@
       <span class="t" id="tmTitle">🛞 3사 타이어 2026 공식 기표가표</span>
       <button class="x" id="tmclose" type="button" aria-label="닫기">✕</button>
     </div>
-    <div class="bmsub">금호·넥센·한국 2026 현행 주력 모델 (공장도 권장소비자가, 1본 VAT 포함 · 단종/구형 제외)</div>
+    <div class="bmsub">금호·넥센·한국 2026 현행 주력 모델 + EV전용 (공장도 권장소비자가, 1본 VAT 포함 · 단종/구형 제외)</div>
     <div class="tmctrl">
       <input class="tmsearch" id="tmq" type="search" autocomplete="off" placeholder="규격 검색 (예: 245/45, 235/55R19, 18)">
       <div class="fltrow" id="tmbrands"></div>
@@ -783,12 +882,13 @@
     scope: get('eo:scope', 'domestic'),
     maker: '',
     fuelFilter: '',
+    specFilter: '',
     car: null,
     fuel: '',
     oil: null,
     air: get('eo:air','1')!=='0',
     tireSize: '',
-    tireTier: (function(v){ return (v==='advanced'||v==='premium'||v==='economy') ? v : 'economy'; })(get('eo:ttier','economy')),
+    tireTier: (function(v){ return (v==='advanced'||v==='premium'||v==='economy'||v==='ev') ? v : 'economy'; })(get('eo:ttier','economy')),
     tireVeh: 'sedan',
     tireQty: num(get('eo:tqty','4'), 4),
     tireDisc: Math.min(60, Math.max(0, num(get('eo:tdisc','0'), 0)))
@@ -862,9 +962,14 @@
     var b = airIncl(c);
     el.textContent = c.a + ' · ' + ((b===null||b===undefined) ? '가격 미확인' : fmt(b)+'원');
   }
-  function oilTagsHTML(o, isRec1){
+  function oilTagsHTML(o, isRec1, chk){
     var out = '';
-    if(isRec1) out += '<em class="tg pick1">★ 1순위 추천</em>';
+    if(isRec1 && (!chk || chk.status !== 'mismatch')) out += '<em class="tg pick1">★ 1순위 추천</em>';
+    if(chk){
+      if(chk.status === 'mismatch') out += '<em class="tg bad">✕ '+(chk.badge || '규격 미매칭')+'</em>';
+      else if(chk.status === 'match') out += '<em class="tg ok">✓ '+(chk.badge || '규격 일치')+'</em>';
+      else if(chk.status === 'allow') out += '<em class="tg allow">△ '+(chk.badge || '보조 허용')+'</em>';
+    }
     if(o.tag) out += '<em class="tg">'+o.tag+'</em>';
     if(o.d) out += '<em class="tg dual">겸용</em>';
     else {
@@ -885,12 +990,15 @@
   function vowNorm(s){ try{ return s.normalize('NFD').replace(/\u1167/g,'\u1165').replace(/\u1168/g,'\u1166'); }catch(e){ return s; } }
 
   var IDX = ALL_CARS.map(function(c,i){
+    var sp = EXT.resolveOilSpec(c, c.fu);
+    c._sp = sp;
     var name = c.dn || c.n;
-    var full = (c.m||'') + ' ' + name + ' ' + (c.eng||'') + ' ' + (c.aliases||'') + ' ' + (c.spec||'');
+    var specKw = (sp.spec||'') + ' ' + (sp.visc||'') + ' ' + (sp.special||'') + (sp.shopMatch==='none' ? ' 미보유 미매칭 발주' : '');
+    var full = (c.m||'') + ' ' + name + ' ' + (c.eng||'') + ' ' + (c.aliases||'') + ' ' + (c.spec||'') + ' ' + specKw;
     var nospace = name.replace(/\s+/g,'');
     var fullns = full.replace(/\s+/g,'');
     return {
-      c:c, i:i,
+      c:c, i:i, sp:sp,
       low:name.toLowerCase(),
       fulllow:full.toLowerCase(),
       ch:fold(cho(nospace)),
@@ -914,6 +1022,8 @@
       if(S.scope==='import' && !x.c.isImport) return false;
       if(S.maker && x.c.m !== S.maker) return false;
       if(S.fuelFilter && x.c.fu !== S.fuelFilter) return false;
+      if(S.specFilter==='C5' && x.sp.special!=='C5') return false;
+      if(S.specFilter==='NONE' && x.sp.shopMatch!=='none') return false;
       return true;
     });
   }
@@ -1034,7 +1144,24 @@
       fbar.appendChild(b);
     });
 
-    var hasFlt = !!(S.maker || S.fuelFilter || q.value.trim());
+    var c5Cnt = base.filter(function(x){ return x.sp.special==='C5'; }).length;
+    var noneCnt = base.filter(function(x){ return x.sp.shopMatch==='none'; }).length;
+    if(c5Cnt > 0){
+      var bc5 = document.createElement('button');
+      bc5.type='button'; bc5.className = 'fpill spec-c5' + (S.specFilter==='C5' ? ' on' : '');
+      bc5.innerHTML = '⚡ C5<span class="n">'+c5Cnt+'</span>';
+      bc5.onclick = function(){ S.specFilter = (S.specFilter==='C5' ? '' : 'C5'); runSearch(true); renderFilters(); };
+      fbar.appendChild(bc5);
+    }
+    if(noneCnt > 0){
+      var bno = document.createElement('button');
+      bno.type='button'; bno.className = 'fpill spec-red' + (S.specFilter==='NONE' ? ' on' : '');
+      bno.innerHTML = '🚨 C4·미보유<span class="n">'+noneCnt+'</span>';
+      bno.onclick = function(){ S.specFilter = (S.specFilter==='NONE' ? '' : 'NONE'); runSearch(true); renderFilters(); };
+      fbar.appendChild(bno);
+    }
+
+    var hasFlt = !!(S.maker || S.fuelFilter || S.specFilter || q.value.trim());
     document.getElementById('resetflt').classList.toggle('on', hasFlt);
   }
 
@@ -1073,6 +1200,7 @@
     S.scope = sc;
     S.maker = '';
     S.fuelFilter = '';
+    S.specFilter = '';
     mode = 'chips';
     set('eo:scope', sc);
     if(focusPicker){
@@ -1096,7 +1224,7 @@
     else setScope('import', true);
   };
   document.getElementById('resetflt').onclick = function(){
-    q.value=''; S.maker=''; S.fuelFilter=''; mode='chips';
+    q.value=''; S.maker=''; S.fuelFilter=''; S.specFilter=''; mode='chips';
     renderFilters(); renderChips(); runSearch(true);
   };
 
@@ -1161,17 +1289,29 @@
     var titleText = c.isImport ? (c.m.replace('메르세데스-벤츠','벤츠') + ' ' + c.dn) : (c.dn || c.n);
     rn.innerHTML = (c.isImport ? '<span class="imp-badge">수입</span>' : '') + highlight(titleText, tokens || []);
 
+    var sp = c._sp || EXT.resolveOilSpec(c, c.fu);
     var meta = [];
     if(c.isImport){
       meta.push('<b>' + c.eng + '</b>');
       if(c.yr) meta.push(c.yr);
-      meta.push('<em class="rmeta-spec">' + c.spec + ' · ' + c.visc + '</em>');
+      meta.push('<em class="rmeta-spec">' + sp.spec + ' · ' + sp.visc + '</em>');
     } else {
       meta.push(c.m);
       if(c.yr) meta.push('<b>'+c.yr+'</b>');
       if(c.fu && FUEL_NAME[c.fu]) meta.push(FUEL_NAME[c.fu]);
+      if(sp.spec && sp.spec !== '연료 선택 필요'){
+        var shortSpec = sp.spec.replace(/ \(.*?\)/g,'');
+        meta.push('<em class="rmeta-spec">' + shortSpec + ' · ' + sp.visc.split(' (')[0] + '</em>');
+      }
       var fpx = c.f ? (D.parts[c.f]?D.parts[c.f][0]:null) : null;
       if(!c.f || fpx===null) meta.push('<em class="rmeta-warn">부품가 확인</em>');
+    }
+    if(sp.shopMatch === 'none'){
+      meta.push('<em class="rmeta-red">🚨 ' + (sp.special==='C4' ? 'C4 · 미보유' : '규격 미보유') + '</em>');
+    } else if(sp.special === 'C5'){
+      meta.push('<em class="rmeta-c5">⚡ C5</em>');
+    } else if(sp.special === 'SPECIAL'){
+      meta.push('<em class="rmeta-sp">⚡ 특수규격</em>');
     }
     d.querySelector('.rmeta').innerHTML = meta.join('<span class="sep">·</span>');
     d.querySelector('.rv').textContent = c.l+'L → '+ceilL(c.l)+'L';
@@ -1201,13 +1341,13 @@
   function runSearch(resetPage){
     var v = q.value.trim();
     document.getElementById('clear').classList.toggle('on', !!v);
-    var activeFilter = !!(v || S.maker || S.fuelFilter);
+    var activeFilter = !!(v || S.maker || S.fuelFilter || S.specFilter);
     chips.style.display = activeFilter ? 'none' : '';
     chiplabel.style.display = activeFilter ? 'none' : '';
     if(resetPage!==false) shown = PAGE;
 
     var pool = scopePool();
-    if(!v && !S.maker && !S.fuelFilter){
+    if(!v && !S.maker && !S.fuelFilter && !S.specFilter){
       if(mode!=='all'){
         list.classList.remove('on'); list.innerHTML=''; listhead.classList.remove('on');
         allbtn.textContent = S.scope==='import' ? '수입차 전체 60대 보기' : '전체 차종 보기 (' + pool.length + '대)';
@@ -1241,10 +1381,10 @@
     renderHits();
   }
 
-  q.addEventListener('input', function(){ mode='search'; runSearch(true); document.getElementById('resetflt').classList.toggle('on', !!(S.maker||S.fuelFilter||q.value.trim())); });
+  q.addEventListener('input', function(){ mode='search'; runSearch(true); document.getElementById('resetflt').classList.toggle('on', !!(S.maker||S.fuelFilter||S.specFilter||q.value.trim())); });
   document.getElementById('clear').onclick=function(){ q.value=''; mode='chips'; runSearch(true); renderFilters(); q.focus(); };
   allbtn.onclick=function(){
-    if(mode!=='all' && !q.value.trim() && !S.maker && !S.fuelFilter){ mode='all'; shown=PAGE; }
+    if(mode!=='all' && !q.value.trim() && !S.maker && !S.fuelFilter && !S.specFilter){ mode='all'; shown=PAGE; }
     else { shown += PAGE; }
     runSearch(false);
   };
@@ -1268,12 +1408,17 @@
     if(!wide()) document.getElementById('pick').style.display='none';
     sheet.classList.add('on');
 
-    if(c.isImport){
-      S.fuel = c.fu || 'g';
-      S.oil = c.recOilId || 'imp-edge';
+    S.fuel = c.isImport ? (c.fu || 'g') : (c.fu || '');
+    var sp = EXT.resolveOilSpec(c, S.fuel);
+    if(sp.shopMatch === 'none'){
+      S.oil = null;
+    } else if(c.isImport){
+      S.oil = (sp.recIds && sp.recIds[0] && OIL_BY_ID[sp.recIds[0]]) ? sp.recIds[0] : (c.recOilId || 'imp-edge');
+    } else if(S.fuel){
+      var firstRec = (sp.recIds || []).filter(function(id){ return !!OIL_BY_ID[id]; })[0];
+      S.oil = firstRec || REC[S.fuel][0];
     } else {
-      S.fuel = c.fu || '';
-      S.oil = S.fuel ? REC[S.fuel][0] : null;
+      S.oil = null;
     }
     if(S.oil) set('eo:oil', S.oil);
     document.getElementById('oilothers').classList.remove('on');
@@ -1303,16 +1448,61 @@
     tag('amber', '작업비 <b>'+c.t+'</b> '+fmt(LABOR[c.t]));
     if(!c.isImport) tag('', c.m);
 
+    var sp = EXT.resolveOilSpec(c, S.fuel);
     var impBox = document.getElementById('impspec');
-    if(c.isImport){
-      impBox.classList.add('on');
-      document.getElementById('impSpecCode').textContent = '권장규격 ' + c.spec;
-      document.getElementById('impVisc').textContent = '점도 ' + c.visc;
-      document.getElementById('impRecTitle').textContent = '★ 1순위: ' + (OIL_BY_ID[c.recOilId] ? OIL_BY_ID[c.recOilId].n.split(' (')[0] : '');
-      document.getElementById('impRecNote').textContent = c.recNote;
+    impBox.className = 'impspec on' +
+      (sp.shopMatch==='none' ? ' spec-none' : '') +
+      (sp.special==='C4' ? ' spec-c4' : (sp.special==='C5' ? ' spec-c5' : (sp.special==='SPECIAL' ? ' spec-special' : '')));
+
+    var spEl = document.getElementById('impSpecial');
+    if(sp.specialLabel){
+      spEl.textContent = (sp.special==='C4' || sp.shopMatch==='none' ? '🚨 ' : '⚡ ') + sp.specialLabel;
+      spEl.className = 'impspec-special on ' + (sp.shopMatch==='none' ? 'none' : (sp.special==='C4' ? 'c4' : (sp.special==='C5' ? 'c5' : 'sp')));
     } else {
-      impBox.classList.remove('on');
+      spEl.className = 'impspec-special';
+      spEl.textContent = '';
     }
+
+    document.getElementById('impSpecCode').textContent = '권장규격 ' + sp.spec;
+    document.getElementById('impVisc').textContent = '점도 ' + sp.visc;
+
+    var mEl = document.getElementById('impMatch');
+    var oilPool = c.isImport ? EXT.importOils : D.oils;
+    var matchCnt = oilPool.filter(function(o){ return sp.checkOil(o.id).status === 'match'; }).length;
+    var allowCnt = oilPool.filter(function(o){ return sp.checkOil(o.id).status === 'allow'; }).length;
+    if(sp.shopMatch === 'none'){
+      mEl.textContent = '🚨 보유 오일 미매칭';
+      mEl.className = 'impspec-match none';
+    } else if(!c.isImport && !S.fuel){
+      mEl.textContent = '연료 선택 필요';
+      mEl.className = 'impspec-match warn';
+    } else {
+      mEl.textContent = '✓ 보유 ' + matchCnt + '종 일치' + (allowCnt ? ' · 보조 ' + allowCnt + '종' : '');
+      mEl.className = 'impspec-match';
+    }
+
+    var alEl = document.getElementById('impAlert');
+    if(sp.stockAlert){
+      alEl.textContent = '🚨 ' + sp.stockAlert;
+      alEl.classList.add('on');
+    } else {
+      alEl.textContent = '';
+      alEl.classList.remove('on');
+    }
+
+    var recTitleEl = document.getElementById('impRecTitle');
+    var firstOk = (sp.recIds || []).filter(function(id){ return !!OIL_BY_ID[id]; })[0];
+    if(sp.shopMatch === 'none'){
+      recTitleEl.textContent = '⚠ 아래 보유 오일은 모두 규격 미매칭(빨간색)으로 표시됩니다';
+      recTitleEl.style.display = '';
+    } else if(firstOk){
+      recTitleEl.textContent = '★ 1순위 추천: ' + OIL_BY_ID[firstOk].n.split(' (')[0];
+      recTitleEl.style.display = '';
+    } else {
+      recTitleEl.textContent = '';
+      recTitleEl.style.display = 'none';
+    }
+    document.getElementById('impRecNote').textContent = sp.note || '';
 
     refreshAirCode();
     document.getElementById('tiertxt').textContent = c.isImport ? '수입차 표준 공임' : c.t;
@@ -1341,23 +1531,47 @@
 
   function setFuel(f){
     S.fuel = f;
-    S.oil = REC[f][0];
-    set('eo:oil', S.oil);
-    drawFuels(); renderOil(); compute();
+    var sp = S.car ? EXT.resolveOilSpec(S.car, S.fuel) : null;
+    if(sp && sp.shopMatch === 'none'){
+      S.oil = null;
+    } else {
+      var firstRec = sp ? (sp.recIds || []).filter(function(id){ return !!OIL_BY_ID[id]; })[0] : null;
+      S.oil = firstRec || REC[f][0];
+    }
+    if(S.oil) set('eo:oil', S.oil);
+    drawCar(); drawFuels(); renderOil(); compute();
   }
 
-  /* ================= 오일 목록 ================= */
-  function oilLine(id, sel, isRec1){
+  /* ================= 오일 목록 (규격 매칭 · 빨간색 미매칭 강조) ================= */
+  function oilLine(id, sel, isRec1, chk){
     var o=OIL_BY_ID[id];
+    var isBad = chk && chk.status === 'mismatch';
     var d=document.createElement('div');
-    d.className='oilline'+(sel?' sel':'');
+    d.className='oilline'+(sel?' sel':'')+(isBad?' oil-mismatch':'');
     d.setAttribute('data-id', id);
     d.innerHTML = '<span class="otick"></span>'+
-      '<span class="obody"><span class="oname"></span><span class="otags">'+oilTagsHTML(o, isRec1)+'</span></span>'+
+      '<span class="obody"><span class="oname"></span><span class="otags">'+oilTagsHTML(o, isRec1, chk)+'</span></span>'+
       '<span class="oprice"><b>'+fmt(oilIncl(id))+'</b><small>원/L · 포함</small></span>';
     d.querySelector('.oname').textContent = o.n;
     d.onclick=function(){ S.oil=id; set('eo:oil',id); renderOil(); compute(); };
     return d;
+  }
+
+  function updateOilMoreLabel(){
+    var btn = document.getElementById('oilmoreBtn');
+    var box = document.getElementById('oilothers');
+    if(!btn || !box) return;
+    var cnt = box.children.length;
+    var hasBad = btn.getAttribute('data-bad') === '1';
+    if(box.classList.contains('on')){
+      btn.textContent = hasBad ? '규격 미매칭 오일 접기 ('+cnt+'종)' : '그 밖의 선택 접기';
+    } else if(S.car && S.car.isImport){
+      btn.textContent = '다른 킥스 클래식(가솔린/디젤) 보기';
+    } else if(hasBad){
+      btn.textContent = '🚨 규격 미매칭 오일 보기 ('+cnt+'종 · 빨간색 표시)';
+    } else {
+      btn.textContent = '그 밖의 선택 ('+cnt+'종)';
+    }
   }
 
   function renderOil(){
@@ -1365,57 +1579,113 @@
         title=document.getElementById('recTitle'), sub=document.getElementById('recSub'),
         moreBtn=document.getElementById('oilmoreBtn');
     recBox.innerHTML=''; otherBox.innerHTML='';
+    moreBtn.classList.remove('has-bad');
+    moreBtn.setAttribute('data-bad', '0');
+
+    var sp = S.car ? EXT.resolveOilSpec(S.car, S.fuel) : null;
+    var rankMap = {};
+    if(sp && sp.recIds) sp.recIds.forEach(function(id, idx){ rankMap[id] = idx; });
 
     if(S.car && S.car.isImport){
-      title.textContent = '수입차 오일 선택 (5종 라인업)';
-      sub.textContent = '차종 규격 기준 1순위 오일이 기본 선택됩니다';
-      sub.className = 's amber';
+      var isNone = sp && sp.shopMatch === 'none';
+      title.textContent = isNone ? '수입차 보유 오일 대조 (매칭 없음)' : '수입차 오일 선택 (규격 대조)';
+      sub.textContent = isNone ? '매장 보유 6종 모두 규격 미매칭 — 빨간색 표시' : '일치(초록) · 보조(주황) · 미매칭(빨강)';
+      sub.className = isNone ? 's bad' : 's amber';
+
+      if(isNone){
+        var nb = document.createElement('div');
+        nb.className = 'oil-none-box';
+        nb.innerHTML = '🚨 <b>매장 보유 오일 미매칭 ('+sp.spec+' · '+sp.visc+')</b><br>보유 중인 수입차 오일 중 권장규격을 충족하는 제품이 없습니다. 아래 보유 오일은 모두 빨간색 미매칭으로 표시되며, 반드시 규격 전용 오일을 별도 발주하세요.';
+        recBox.appendChild(nb);
+      }
+
       var ordered = EXT.importOils.slice().filter(function(o){
-        /* 가솔린/하이브리드면 클래식 가솔린, 디젤/C3면 클래식 디젤 우선 노출 */
         if(S.car.classicType==='dsl' && o.id==='imp-kixx-gas') return false;
         if(S.car.classicType!=='dsl' && o.id==='imp-kixx-dsl') return false;
         return true;
       });
+      var stRank = { match:0, allow:1, mismatch:2 };
       ordered.sort(function(a,b){
-        if(a.id===S.car.recOilId) return -1;
-        if(b.id===S.car.recOilId) return 1;
+        var ca = sp.checkOil(a.id), cb = sp.checkOil(b.id);
+        if(stRank[ca.status] !== stRank[cb.status]) return stRank[ca.status] - stRank[cb.status];
+        var ra = rankMap[a.id]!==undefined ? rankMap[a.id] : 99;
+        var rb = rankMap[b.id]!==undefined ? rankMap[b.id] : 99;
+        if(ra !== rb) return ra - rb;
         return oilIncl(a.id) - oilIncl(b.id);
       });
+      var topId = (!isNone && sp.recIds && sp.recIds[0]) ? sp.recIds[0] : '';
       ordered.forEach(function(o){
-        recBox.appendChild(oilLine(o.id, S.oil===o.id, o.id===S.car.recOilId));
+        var chk = sp.checkOil(o.id);
+        recBox.appendChild(oilLine(o.id, S.oil===o.id, o.id===topId && chk.status==='match', chk));
       });
       var rest = EXT.importOils.filter(function(o){ return ordered.indexOf(o)<0; });
-      rest.forEach(function(o){ otherBox.appendChild(oilLine(o.id, S.oil===o.id, false)); });
+      rest.forEach(function(o){ otherBox.appendChild(oilLine(o.id, S.oil===o.id, false, sp.checkOil(o.id))); });
       moreBtn.style.display = rest.length ? 'block' : 'none';
-      moreBtn.textContent = '다른 킥스 클래식(가솔린/디젤) 보기';
+      updateOilMoreLabel();
       drawOilCalc();
       return;
     }
 
     if(!S.fuel){
       title.textContent='추천 오일';
-      sub.textContent='연료를 고르면 차에 맞는 오일이 나옵니다';
+      sub.textContent='연료를 고르면 권장규격과 매칭 여부가 표시됩니다';
       sub.className='s amber';
       var msg=document.createElement('div'); msg.className='empty';
       msg.textContent='위에서 연료를 먼저 골라 주세요. (가솔린 / 디젤 / LPG / 하이브리드)';
       recBox.appendChild(msg);
       otherBox.classList.add('on');
       moreBtn.style.display='none';
-      D.oils.forEach(function(o){ otherBox.appendChild(oilLine(o.id, S.oil===o.id, false)); });
-    } else {
-      var rec = REC[S.fuel].filter(function(id){ return OIL_BY_ID[id]; });
-      title.textContent='추천 오일 · '+FUEL_NAME[S.fuel];
-      sub.textContent='맨 위가 기본 선택';
-      sub.className='s';
-      rec.forEach(function(id, idx){ recBox.appendChild(oilLine(id, S.oil===id, idx===0)); });
+      D.oils.forEach(function(o){ otherBox.appendChild(oilLine(o.id, S.oil===o.id, false, null)); });
+      drawOilCalc();
+      return;
+    }
 
-      var others = D.oils.filter(function(o){ return rec.indexOf(o.id)<0; });
-      var dual = others.filter(function(o){ return o.d; });
-      var rest = others.filter(function(o){ return !o.d; });
-      var ordered = dual.concat(rest);
-      ordered.forEach(function(o){ otherBox.appendChild(oilLine(o.id, S.oil===o.id, false)); });
-      moreBtn.textContent='그 밖의 선택 ('+ordered.length+'개) — 겸용·다른 연료용';
-      moreBtn.style.display='block';
+    var matches = [], allows = [], mismatches = [];
+    D.oils.forEach(function(o){
+      var chk = sp.checkOil(o.id);
+      var item = { o:o, chk:chk, r:(rankMap[o.id]!==undefined ? rankMap[o.id] : 99) };
+      if(chk.status === 'match') matches.push(item);
+      else if(chk.status === 'allow') allows.push(item);
+      else mismatches.push(item);
+    });
+    function byRank(a,b){ return (a.r - b.r) || (oilIncl(a.o.id) - oilIncl(b.o.id)); }
+    matches.sort(byRank);
+    allows.sort(byRank);
+    mismatches.sort(function(a,b){ return (b.o.d?1:0)-(a.o.d?1:0) || (oilIncl(a.o.id)-oilIncl(b.o.id)); });
+
+    if(sp.shopMatch === 'none'){
+      title.textContent = '보유 오일 규격 대조 · 매칭 없음';
+      sub.textContent = '매장 보유 '+D.oils.length+'종 모두 규격 미충족';
+      sub.className = 's bad';
+      var nb2 = document.createElement('div');
+      nb2.className = 'oil-none-box';
+      nb2.innerHTML = '🚨 <b>매장 보유 오일 미매칭 ('+sp.spec+' · '+sp.visc+')</b><br>매장 보유 오일('+D.oils.length+'종) 중 이 차량의 권장규격을 충족하는 오일이 없습니다. 아래 보유 오일은 모두 빨간색으로 미매칭 표시되며, 전용 규격 오일을 별도 발주하세요.';
+      recBox.appendChild(nb2);
+      mismatches.forEach(function(it){ otherBox.appendChild(oilLine(it.o.id, S.oil===it.o.id, false, it.chk)); });
+      otherBox.classList.add('on');
+      moreBtn.classList.add('has-bad');
+      moreBtn.setAttribute('data-bad', '1');
+      moreBtn.style.display = 'block';
+      updateOilMoreLabel();
+    } else {
+      title.textContent = '추천 오일 · '+FUEL_NAME[S.fuel]+' (일치 '+matches.length+'종'+(allows.length?' · 보조 '+allows.length+'종':'')+')';
+      sub.textContent = sp.special==='C5' ? 'ACEA C5 일치 오일이 최상단에 표시됩니다' : '맨 위가 1순위 권장';
+      sub.className = sp.special==='C5' ? 's amber' : 's';
+      var recItems = matches.concat(allows);
+      recItems.forEach(function(it, idx){
+        recBox.appendChild(oilLine(it.o.id, S.oil===it.o.id, idx===0 && it.chk.status==='match', it.chk));
+      });
+      mismatches.forEach(function(it){
+        otherBox.appendChild(oilLine(it.o.id, S.oil===it.o.id, false, it.chk));
+      });
+      if(mismatches.length){
+        moreBtn.classList.add('has-bad');
+        moreBtn.setAttribute('data-bad', '1');
+        moreBtn.style.display = 'block';
+        updateOilMoreLabel();
+      } else {
+        moreBtn.style.display = 'none';
+      }
     }
     drawOilCalc();
   }
@@ -1423,33 +1693,36 @@
   document.getElementById('oilmoreBtn').onclick=function(){
     var box=document.getElementById('oilothers');
     box.classList.toggle('on');
-    this.textContent = box.classList.contains('on')
-      ? '그 밖의 선택 접기'
-      : (S.car && S.car.isImport ? '다른 킥스 클래식(가솔린/디젤) 보기' : '그 밖의 선택 ('+box.children.length+'개) — 겸용·다른 연료용');
+    updateOilMoreLabel();
   };
 
   function drawOilCalc(){
     var box=document.getElementById('oilcalc');
+    var tip=document.getElementById('oiltip');
     box.innerHTML='';
+    var sp = S.car ? EXT.resolveOilSpec(S.car, S.fuel) : null;
     if(!S.oil || !OIL_BY_ID[S.oil]){
-      box.innerHTML='<span class="f">엔진오일 — <b>연료를 골라 주세요</b></span>';
+      if(sp && sp.shopMatch === 'none'){
+        box.innerHTML='<span class="f bad">🚨 <b>보유 오일 미매칭 — '+sp.spec+' 별도 발주 필요</b></span>';
+      } else {
+        box.innerHTML='<span class="f">엔진오일 — <b>연료를 골라 주세요</b></span>';
+      }
+      tip.textContent=''; tip.className='oiltip';
       return;
     }
     var o=OIL_BY_ID[S.oil], L=S.car?ceilL(S.car.l):0, up=oilIncl(S.oil);
-    box.innerHTML = '<span class="f">'+L+'L(실 '+S.car.l+'L 올림) × '+fmt(up)+'원 = <b>'+fmt(L*up)+'원</b></span>'+
+    var chk = sp ? sp.checkOil(S.oil) : null;
+    box.innerHTML = '<span class="f'+(chk && chk.status==='mismatch' ? ' bad' : '')+'">'+L+'L(실 '+S.car.l+'L 올림) × '+fmt(up)+'원 = <b>'+fmt(L*up)+'원</b></span>'+
       '<button class="edit" data-k="oil" type="button">단가 수정</button>';
-    var tip=document.getElementById('oiltip'), msg='';
-    if(S.car && S.car.isImport){
-      if(S.car.fuelLabel==='하이브리드' && S.oil!=='imp-kixx-hyb' && S.oil!=='imp-edge') msg='하이브리드 수입차입니다 — 킥스 하이브리드 0W-20 또는 캐스트롤 엣지 0W-20을 권장합니다.';
-      else if(S.car.visc.indexOf('0W-20')>=0 && S.oil!=='imp-edge' && S.oil!=='imp-kixx-hyb') msg='저점도(' + S.car.visc + ') 권장 차종입니다 — 0W-20 규격 오일을 권장합니다.';
-    } else {
-      if(o.d) msg='가솔린·디젤 겸용 오일입니다' + (S.fuel==='h' ? ' — 하이브리드 차에는 기본으로 잡지 않습니다' : '');
-      if(S.fuel==='d' && o.f.indexOf('디젤')<0 && !o.d) msg='디젤 차량입니다 — 디젤(C2/C3) 오일을 고르세요';
-      if(S.fuel==='g' && o.f.indexOf('가솔린')<0 && !o.d) msg='가솔린 차량입니다 — 가솔린용 오일을 고르세요';
-      if(S.fuel==='h' && o.id!=='kixx-hybrid-0w20' && o.id.indexOf('0w20')<0) msg='하이브리드 차량입니다 — 하이브리드·0W-20 오일을 권합니다';
-      if(S.fuel==='l' && o.f.indexOf('LPG')<0) msg='LPG 차량입니다 — LPG 오일을 고르세요';
+    var msg='', isBad=false;
+    if(chk && chk.status === 'mismatch'){
+      isBad = true;
+      msg = '🚨 규격 미매칭 경고: ' + (chk.reason || ('선택한 오일이 이 차량 권장규격(' + sp.spec + ')과 일치하지 않습니다.'));
+    } else if(chk && chk.status === 'allow'){
+      msg = 'ℹ 보조 허용 안내: ' + (chk.reason || '제작사 보조 허용 범위이나 1순위 권장 점도를 우선 확인하세요.');
     }
-    tip.textContent=msg; tip.classList.toggle('on', !!msg);
+    tip.textContent = msg;
+    tip.className = 'oiltip' + (msg ? ' on' : '') + (isBad ? ' bad' : '');
   }
 
   document.getElementById('air').checked = S.air;
@@ -1547,8 +1820,13 @@
     var labor = LABOR[c.t]||0;
     var total = disp + labor;
 
+    var sp = EXT.resolveOilSpec(c, S.fuel);
+    var chk = (oilOk && sp) ? sp.checkOil(S.oil) : null;
     var html='';
-    html += rowHTML('엔진오일', oilOk?OIL_BY_ID[S.oil].n:'오일 미선택',
+    var oilSubLbl = oilOk
+      ? (OIL_BY_ID[S.oil].n + (chk && chk.status==='mismatch' ? ' [🚨 규격 미매칭]' : ''))
+      : (sp.shopMatch==='none' ? '🚨 보유 오일 미매칭 (별도 발주 필요)' : '오일 미선택');
+    html += rowHTML('엔진오일', oilSubLbl,
       oilOk ? (L+'L × '+fmt(oilIncl(S.oil))) : '', oilI, 'oil', false, !oilOk);
     var fCode = c.isImport ? '에프터마켓 오일필터' : (c.f ? c.f : (c.fx||'부품번호 미확인'));
     html += rowHTML('오일필터', fCode, '', fbI||0, 'filter', unknownFilter, false);
@@ -1569,10 +1847,12 @@
     if(old!==String(total)){ t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); t.setAttribute('data-v',String(total)); }
 
     var w=document.getElementById('warn'); var msgs=[];
-    if(!c.isImport && !S.fuel) msgs.push('연료를 고르지 않아 엔진오일이 빠져 있습니다');
-    if(unknownFilter) msgs.push('오일필터 가격이 없습니다');
-    if(unknownAir) msgs.push('에어크리너 가격이 없습니다');
-    if(msgs.length){ w.textContent='⚠ '+msgs.join(' · ')+' — 숫자를 눌러 넣으면 합계에 들어갑니다.'; w.classList.add('on'); }
+    if(sp.shopMatch === 'none' && !oilOk) msgs.push('매장 보유 오일 중 권장규격(' + sp.spec + ') 매칭 제품이 없어 별도 발주가 필요합니다');
+    else if(oilOk && chk && chk.status === 'mismatch') msgs.push('선택한 오일이 차량 권장규격(' + sp.spec + ')과 미매칭입니다 — 규격 오일로 변경하거나 별도 발주하세요');
+    else if(!c.isImport && !S.fuel) msgs.push('연료를 고르지 않아 엔진오일이 빠져 있습니다');
+    if(unknownFilter) msgs.push('오일필터 가격이 없습니다 (숫자를 눌러 입력)');
+    if(unknownAir) msgs.push('에어크리너 가격이 없습니다 (숫자를 눌러 입력)');
+    if(msgs.length){ w.textContent='🚨 '+msgs.join(' · '); w.classList.add('on'); }
     else w.classList.remove('on');
 
     document.getElementById('rdate').textContent = new Date().toLocaleDateString('ko-KR',{month:'2-digit',day:'2-digit'}).replace(/\.$/,'');
@@ -1589,9 +1869,11 @@
     var aAmt = S.air ? (airIncl(c) || 0) : 0;
     var labor = LABOR[c.t] || 0;
     var total = oilAmt + fAmt + aAmt + labor;
+    var spC = EXT.resolveOilSpec(c, S.fuel);
     var lines = [
       '[' + D.shop + ' 엔진오일 견적 안내]',
       '차종: ' + (c.isImport ? (c.m + ' ' + c.dn + ' (' + c.eng + ')') : (c.dn || c.n)),
+      '권장규격: ' + spC.spec + ' / ' + spC.visc + (spC.shopMatch==='none' ? ' [보유 미매칭·별도발주]' : ''),
       '오일: ' + oilName + ' (' + L + 'L) ' + fmt(oilAmt) + '원',
       '오일필터: ' + fmt(fAmt) + '원' + (S.air ? ' / 에어크리너: ' + fmt(aAmt) + '원' : ' / 에어크리너 제외'),
       '작업비: ' + fmt(labor) + '원',
@@ -1705,10 +1987,21 @@
     return Math.round((price * (100 - S.tireDisc) / 100) / 100) * 100;
   }
 
-  /* 브랜드별 현행 추천 모델 탐색 — 3단계: 가성비(TA21·i.Q·라우펜) / 고급형(TA51+·엔프리즈S·H318·HP51·GTX·HP3) / 프리미엄(마제스티·슈프림·S2AS·HP72·HPX) */
+  function countEvBrands(size){
+    if(!size) return 0;
+    return ['금호','넥센','한국'].filter(function(b){
+      return EXT.tireModels.some(function(m){ return m.tier==='ev' && m.brand===b && getTirePrice(m.id, size)!==null; });
+    }).length;
+  }
+
+  /* 브랜드별 현행 추천 모델 탐색 — 4단계: 가성비 / 고급형 / 프리미엄 / ⚡ EV전용(내연기관·HEV 사이즈 호환 공용) */
   function pickBrandModel(brand, veh, tier, size){
     var candidates = [];
-    if(veh === 'van'){
+    if(tier === 'ev'){
+      candidates = brand==='금호' ? ['kh-va91']
+                 : brand==='넥센' ? ['nx-evroot','nx-sup-s']
+                 : (veh === 'suv' ? ['hk-ion-ih01a','hk-ion-ih01'] : ['hk-ion-ih01','hk-ion-ih01a']);
+    } else if(veh === 'van'){
       candidates = brand==='금호' ? ['kh-lt','kh-ta21']
                  : brand==='넥센' ? ['nx-lt','nx-iq']
                  : ['hk-lt','hk-lf-lh41'];
@@ -1749,14 +2042,16 @@
       var m = TIRE_BY_ID[candidates[i]];
       if(m && getTirePrice(m.id, size) !== null){ matched = m; break; }
     }
-    /* 최상급 플래그십 대안 (승용 프리미엄에서 마제스티 X TA92 / 벤투스 에어 S H472 병기) */
+    /* 최상급 플래그십 대안 (승용 프리미엄 TA92/H472 또는 EV 넥센 FOAM 병기) */
     var alt = null;
     if(veh==='sedan' && tier==='premium' && matched){
       var altId = brand==='금호' ? (matched.id==='kh-ta91p' ? 'kh-ta92' : null)
                 : brand==='한국' ? (matched.id==='hk-h462' ? 'hk-h472' : null) : null;
       if(altId && getTirePrice(altId, size) !== null) alt = TIRE_BY_ID[altId];
+    } else if(tier==='ev' && brand==='넥센' && matched && matched.id==='nx-evroot'){
+      if(getTirePrice('nx-sup-s', size) !== null) alt = TIRE_BY_ID['nx-sup-s'];
     }
-    /* 가성비/고급형에 미생산 규격일 경우 상위 등급 현행 추천 모델 안내 */
+    /* 가성비/고급형/EV전용에 미생산 규격일 경우 상위·프리미엄 일반 추천 모델 안내 */
     var upAlt = null, upTier = null;
     if(!matched && tier !== 'premium'){
       var nextTier = (tier === 'economy') ? 'advanced' : 'premium';
@@ -1781,24 +2076,27 @@
     if(!S.tireSize && sizes.length) S.tireSize = sizes[0].size;
 
     var html = '';
-    /* 1. 순정 장착 규격 칩 */
+    /* 1. 순정 장착 규격 칩 (EV 호환 규격 표시 포함) */
+    var curEvCnt = countEvBrands(S.tireSize);
     html += '<div class="tiresizes">';
     sizes.forEach(function(it){
       var on = (it.size === S.tireSize) ? ' on' : '';
+      var ec = countEvBrands(it.size);
       html += '<button class="tsizebtn'+on+'" data-tsize="'+it.size+'" type="button">' +
-        '<span class="sz">'+it.size+'</span><span class="tr">'+it.trim+'</span></button>';
+        '<span class="sz">'+it.size+'</span><span class="tr">'+it.trim+(ec>0?'<span class="ev-mini">⚡EV '+ec+'사</span>':'')+'</span></button>';
     });
     html += '</div>';
     if(res && res.rearNote){
       html += '<div class="trearnote">⚠ '+res.rearNote+'</div>';
     }
 
-    /* 2. 가성비/고급형 + 승용/SUV + 수량 컨트롤 */
+    /* 2. 가성비/고급형/프리미엄/EV전용 + 승용/SUV + 수량 컨트롤 */
     html += '<div class="tctrls">';
     html += '<div class="tseg tier">' +
       '<button type="button" data-ttier="economy" class="'+(S.tireTier==='economy'?'on':'')+'">가성비</button>' +
       '<button type="button" data-ttier="advanced" class="'+(S.tireTier==='advanced'?'on':'')+'">고급형</button>' +
       '<button type="button" data-ttier="premium" class="'+(S.tireTier==='premium'?'on':'')+'">프리미엄</button>' +
+      '<button type="button" data-ttier="ev" class="ev-btn'+(S.tireTier==='ev'?' on':'')+'">⚡ EV전용'+(curEvCnt>0?'<span class="ev-cnt">'+curEvCnt+'사</span>':'')+'</button>' +
     '</div>';
     html += '<div class="tseg">' +
       '<button type="button" data-tveh="sedan" class="'+(S.tireVeh==='sedan'?'on':'')+'">승용</button>' +
@@ -1811,6 +2109,18 @@
       }).join('') +
     '</div>';
     html += '</div>';
+
+    if(S.tireTier === 'ev'){
+      var otherEvSizes = sizes.filter(function(it){ return it.size !== S.tireSize && countEvBrands(it.size) > 0; });
+      var evMsg = '⚡ <b>EV 전용 타이어 (전기차·내연기관·하이브리드 공용)</b> — 고하중(XL/HL)·흡음재 저소음·저회전저항 설계로, 규격이 맞으면 일반 가솔린·디젤·HEV 차량에도 장착 가능합니다.';
+      if(curEvCnt === 0 && otherEvSizes.length){
+        evMsg += '<br>현재 <b>'+S.tireSize+'</b>은 EV 전용 미생산 규격입니다. 이 차종의 다른 순정 인치에서 EV 규격을 바로 보실 수 있습니다: ';
+        otherEvSizes.forEach(function(it){
+          evMsg += '<button type="button" class="ev-jump" data-tsize="'+it.size+'">'+it.size+' (⚡'+countEvBrands(it.size)+'사) →</button>';
+        });
+      }
+      html += '<div class="ev-info">'+evMsg+'</div>';
+    }
 
     /* 3. 매장 할인율 바 (기표가 대비) */
     html += '<div class="tdiscbar">' +
@@ -1851,7 +2161,7 @@
         html += '<div class="tfinal-row"><span class="tfinal-lbl">'+S.tireQty+'본 합계</span>' +
           '<span class="tfinal-amt'+(S.tireDisc>0?' disc':'')+'">'+fmt(fin * S.tireQty)+'원</span></div>';
       } else {
-        var missLbl = (m.id==='nx-iq') ? '13~16" 전용 (미생산)' : '해당 규격 미생산';
+        var missLbl = (S.tireTier==='ev') ? '해당 규격 EV 미생산' : ((m.id==='nx-iq') ? '13~16" 전용 (미생산)' : '해당 규격 미생산');
         html += '<div class="tlist-row"><span>'+S.tireSize+'</span><span>'+missLbl+'</span></div>';
         if(p.data.upAlt){
           var uRaw = getTirePrice(p.data.upAlt.id, S.tireSize);
@@ -1929,9 +2239,9 @@
     });
     var sep = document.createElement('span'); sep.className='fltlbl'; sep.style.marginLeft='6px'; sep.textContent='등급';
     bbar.appendChild(sep);
-    [['','전체'],['economy','가성비'],['advanced','고급형'],['premium','프리미엄']].forEach(function(p){
+    [['','전체'],['economy','가성비'],['advanced','고급형'],['premium','프리미엄'],['ev','⚡ EV전용']].forEach(function(p){
       var el=document.createElement('button'); el.type='button';
-      el.className='fpill fuel-p'+(TM.tier===p[0]?' on':'');
+      el.className='fpill '+(p[0]==='ev'?'ev-p':'fuel-p')+(TM.tier===p[0]?' on':'');
       el.textContent=p[1];
       el.onclick=function(){ TM.tier=p[0]; renderTireModalControls(); renderTireModalTable(); };
       bbar.appendChild(el);
@@ -1969,7 +2279,7 @@
         var raw = getTirePrice(r.id, r.size) || r.price;
         var fin = applyDisc(raw);
         var cur = (S.tireSize && r.size === S.tireSize) ? ' cur' : '';
-        var tierTxt = r.tier==='economy' ? '가성비' : (r.tier==='advanced' ? '고급형' : '프리미엄');
+        var tierTxt = r.tier==='economy' ? '가성비' : (r.tier==='advanced' ? '고급형' : (r.tier==='ev' ? '⚡ EV전용' : '프리미엄'));
         var vehTxt = r.veh==='suv' ? 'SUV' : (r.veh==='both' ? '승용·SUV' : (r.veh==='van' ? '상용' : '승용'));
         html += '<div class="tmrow'+cur+'">' +
           '<span class="sz">'+r.size+'</span>' +
