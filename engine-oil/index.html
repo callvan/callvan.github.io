@@ -918,13 +918,36 @@
   var FUEL_NAME = {g:'가솔린', d:'디젤', l:'LPG', h:'하이브리드'};
   var FUEL_ORDER = ['g','d','l','h'];
 
+  /* 추천 우선순위 (2026-12-20 국일님 지시):
+     - 일반 차량: 규격이 맞으면 a/O P1 → KiXX GX7 순으로 우선 추천
+     - 하이브리드 차량: 규격이 맞으면 KiXX Hybrid 0W-20 1순위
+     - KiXX GX5는 규격 일치/미매칭과 무관하게 목록 맨 아래 고정 */
   var REC = {
-    g: ['kixx-gx7-5w30','kixx-gx5-5w30','kixx-g1-5w30','ao-classic-gas','kixx-gx7-0w30',
-        'kixx-gx7-5w20','kixx-gx7-0w20','kixx-g1fe-5w20','agip-p1-5w30'],
-    d: ['kixx-d1-5w30','kixx-d1-5w40','agip-p1-c23','ao-classic-diesel','kixx-hd1-10w30'],
-    l: ['kixx-lpg-10w30'],
+    g: ['agip-p1-5w30','kixx-gx7-5w30','kixx-gx7-5w20','ao-classic-gas','kixx-gx7-0w20',
+        'kixx-hybrid-0w20','castrol-edge-0w20','kixx-gx5-5w30'],
+    d: ['agip-p1-c23','kixx-d1-5w30','ao-classic-diesel','castrol-gtx-5w30','castrol-edge-5w30',
+        'castrol-edge-0w30','voltronic-5w30'],
+    l: ['agip-p1-5w30','kixx-gx7-5w30','kixx-lpg-10w30','ao-classic-gas','kixx-gx5-5w30'],
     h: ['kixx-hybrid-0w20','kixx-gx7-0w20','castrol-edge-0w20']
   };
+  function isGx5(id){
+    var o = OIL_BY_ID[id];
+    return /gx5/i.test(String(id)) || !!(o && /gx5/i.test(o.n));
+  }
+  function isPriorityOil(id, isImport, isHyb){
+    if(isImport) return isHyb ? id === 'imp-kixx-hyb' : id === 'imp-aop1';
+    if(isHyb) return id === 'kixx-hybrid-0w20';
+    return id === 'agip-p1-5w30' || id === 'agip-p1-c23' ||
+           id === 'kixx-gx7-5w30' || id === 'kixx-gx7-5w20' || id === 'kixx-gx7-0w20';
+  }
+  function prioFamily(id, isImport, isHyb){
+    if(isImport) return id === 'imp-kixx-hyb' ? 'hybrid' : 'p1';
+    if(isHyb) return 'hybrid';
+    return id.indexOf('agip-p1') === 0 ? 'p1' : 'gx7';
+  }
+  function gx5Last(aId, bId){
+    return (isGx5(aId) ? 1 : 0) - (isGx5(bId) ? 1 : 0);
+  }
 
   document.getElementById('shop').textContent = D.shop;
   document.getElementById('upd').textContent = (EXT.updated||D.updated).replace(/-/g,'.') + ' 통합판';
@@ -1552,12 +1575,28 @@
     }
 
     var recTitleEl = document.getElementById('impRecTitle');
-    var firstOk = (sp.recIds || []).filter(function(id){ return !!OIL_BY_ID[id]; })[0];
+    var hybCar = c.isImport ? (c.fu === 'h') : (S.fuel === 'h');
+    var prioMatch = (sp.recIds || []).filter(function(id){
+      return !!OIL_BY_ID[id] && isPriorityOil(id, c.isImport, hybCar) && sp.checkOil(id).status === 'match';
+    });
+    var pickIds = [];
+    if(prioMatch.length){
+      var seenFam = {};
+      prioMatch.forEach(function(id){
+        var fam = prioFamily(id, c.isImport, hybCar);
+        if(seenFam[fam]) return;
+        seenFam[fam] = 1;
+        pickIds.push(id);
+      });
+    } else {
+      var firstOk = (sp.recIds || []).filter(function(id){ return !!OIL_BY_ID[id]; })[0];
+      if(firstOk) pickIds.push(firstOk);
+    }
     if(sp.shopMatch === 'none'){
       recTitleEl.textContent = '⚠ 아래 보유 오일은 모두 규격 미매칭(빨간색)으로 표시됩니다';
       recTitleEl.style.display = '';
-    } else if(firstOk){
-      recTitleEl.textContent = '★ 1순위 추천: ' + OIL_BY_ID[firstOk].n.split(' (')[0];
+    } else if(pickIds.length){
+      recTitleEl.textContent = '★ 1순위 추천: ' + pickIds.map(function(id){ return OIL_BY_ID[id].n.split(' (')[0]; }).join(' · ');
       recTitleEl.style.display = '';
     } else {
       recTitleEl.textContent = '';
@@ -1671,18 +1710,24 @@
       var stRank = { match:0, allow:1, mismatch:2 };
       ordered.sort(function(a,b){
         var ca = sp.checkOil(a.id), cb = sp.checkOil(b.id);
-        if(stRank[ca.status] !== stRank[cb.status]) return stRank[ca.status] - stRank[cb.status];
-        var ra = rankMap[a.id]!==undefined ? rankMap[a.id] : 99;
-        var rb = rankMap[b.id]!==undefined ? rankMap[b.id] : 99;
+        /* 규격 미매칭은 맨 뒤, 그 다음은 추천 우선순위(recIds 순서) — a/O P1·하이브리드가 먼저 */
+        var ba = ca.status === 'mismatch' ? 1 : 0, bb = cb.status === 'mismatch' ? 1 : 0;
+        if(ba !== bb) return ba - bb;
+        var ra = rankMap[a.id]!==undefined ? rankMap[a.id] : 999;
+        var rb = rankMap[b.id]!==undefined ? rankMap[b.id] : 999;
         if(ra !== rb) return ra - rb;
+        if(stRank[ca.status] !== stRank[cb.status]) return stRank[ca.status] - stRank[cb.status];
+        var gx = gx5Last(a.id, b.id);
+        if(gx) return gx;
         return oilIncl(a.id) - oilIncl(b.id);
       });
       var topId = (!isNone && sp.recIds && sp.recIds[0]) ? sp.recIds[0] : '';
       ordered.forEach(function(o){
         var chk = sp.checkOil(o.id);
-        recBox.appendChild(oilLine(o.id, S.oil===o.id, o.id===topId && chk.status==='match', chk));
+        recBox.appendChild(oilLine(o.id, S.oil===o.id, o.id===topId && chk.status!=='mismatch', chk));
       });
-      var rest = EXT.importOils.filter(function(o){ return ordered.indexOf(o)<0; });
+      var rest = EXT.importOils.filter(function(o){ return ordered.indexOf(o)<0; })
+        .sort(function(a,b){ return gx5Last(a.id, b.id); });
       rest.forEach(function(o){ otherBox.appendChild(oilLine(o.id, S.oil===o.id, false, sp.checkOil(o.id))); });
       moreBtn.style.display = rest.length ? 'block' : 'none';
       updateOilMoreLabel();
@@ -1699,11 +1744,13 @@
       recBox.appendChild(msg);
       otherBox.classList.add('on');
       moreBtn.style.display='none';
-      D.oils.forEach(function(o){ otherBox.appendChild(oilLine(o.id, S.oil===o.id, false, null)); });
+      D.oils.slice().sort(function(a,b){ return gx5Last(a.id, b.id); })
+        .forEach(function(o){ otherBox.appendChild(oilLine(o.id, S.oil===o.id, false, null)); });
       drawOilCalc();
       return;
     }
 
+    var isHyb = S.fuel === 'h';
     var matches = [], allows = [], mismatches = [];
     D.oils.forEach(function(o){
       var chk = sp.checkOil(o.id);
@@ -1712,10 +1759,19 @@
       else if(chk.status === 'allow') allows.push(item);
       else mismatches.push(item);
     });
-    function byRank(a,b){ return (a.r - b.r) || (oilIncl(a.o.id) - oilIncl(b.o.id)); }
+    /* GX5는 어떤 경우에도 목록 맨 아래로 */
+    function byRank(a,b){
+      var gx = gx5Last(a.o.id, b.o.id);
+      if(gx) return gx;
+      return (a.r - b.r) || (oilIncl(a.o.id) - oilIncl(b.o.id));
+    }
     matches.sort(byRank);
     allows.sort(byRank);
-    mismatches.sort(function(a,b){ return (b.o.d?1:0)-(a.o.d?1:0) || (oilIncl(a.o.id)-oilIncl(b.o.id)); });
+    mismatches.sort(function(a,b){
+      var gx = gx5Last(a.o.id, b.o.id);
+      if(gx) return gx;
+      return (b.o.d?1:0)-(a.o.d?1:0) || (oilIncl(a.o.id)-oilIncl(b.o.id));
+    });
 
     if(sp.shopMatch === 'none'){
       title.textContent = '보유 오일 규격 대조 · 매칭 없음';
@@ -1736,8 +1792,16 @@
       sub.textContent = sp.special==='C5' ? 'ACEA C5 일치 오일이 최상단에 표시됩니다' : '맨 위가 1순위 권장';
       sub.className = sp.special==='C5' ? 's amber' : 's';
       var recItems = matches.concat(allows);
+      /* GX5는 일치·보조 여부와 무관하게 목록 맨 아래 고정 */
+      recItems = recItems.filter(function(it){ return !isGx5(it.o.id); })
+                         .concat(recItems.filter(function(it){ return isGx5(it.o.id); }));
+      function isTopPrio(it){
+        return it.chk.status === 'match' && it.r < 99 && isPriorityOil(it.o.id, false, isHyb);
+      }
+      var hasPrio = matches.some(isTopPrio);
       recItems.forEach(function(it, idx){
-        recBox.appendChild(oilLine(it.o.id, S.oil===it.o.id, idx===0 && it.chk.status==='match', it.chk));
+        var isRec1 = it.chk.status === 'match' && (hasPrio ? isTopPrio(it) : idx === 0);
+        recBox.appendChild(oilLine(it.o.id, S.oil===it.o.id, isRec1, it.chk));
       });
       mismatches.forEach(function(it){
         otherBox.appendChild(oilLine(it.o.id, S.oil===it.o.id, false, it.chk));
